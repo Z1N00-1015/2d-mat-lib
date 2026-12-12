@@ -1,5 +1,10 @@
 # 작업 인계 기록
 
+## 2026-12-12 · claude (2)
+- 변경: 주간 소식 2026-12-12 회차를 그림 링크·설명이 들어간 새 판으로 교체. 본문 조각에 쓸 수 있는 클래스 `news-figlink`·`news-look`·`news-note`와 `p.news-meta`·`p.news-link` 쓰임을 `book.css`와 `AGENTS.md`에 추가.
+- 확인: 로컬 서버에서 회차 페이지 렌더링 확인(데스크톱 폭, 라이트 테마).
+- 남은 일: 없음.
+
 ## 2026-12-12 · claude
 - 변경: 논문 DB 자동 동기화 워크플로 `.github/workflows/sync-paper-data.yml`을 삭제(사용자 요청). `LAB_PAPER_LIBRARY_READ_TOKEN`이 11월 중순부터 ‘Bad credentials’로 거부되어 예약 실행이 계속 실패하고 있었음. README의 논문 데이터 설명을 수동 갱신 방법으로 교체.
 - 남은 일/주의: `data/papers.json`은 2026-10-22 내보내기(76편)로 고정. 갱신은 `lab-paper-library`의 `public_export.py`를 직접 실행해 커밋. 저장소 Actions secret `LAB_PAPER_LIBRARY_READ_TOKEN`은 더 쓰이지 않으므로 사용자가 지워도 됨. 일반 배포(`deploy.yml`)는 그대로.

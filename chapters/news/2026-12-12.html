@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2차원물질 주간 소식 2026-12-12 · 주간 소식 · Beyond Silicon</title>
-<meta name="description" content="IEDM 2026 2D 세션의 중심은 WSe₂ p형 소자와 접촉·게이트 스택입니다. p형 도핑(Bi₂Se₃/WSe₂)과 슬라이딩 강유전(hBN 삽입, 3R-MoS₂ X선 관찰)에서 재료 쪽 진전이 있었습니다. Nexstrom의 WSe₂ CVD 장비 설치, CDimension의 저온 MOCVD 장비 출시 등 성장 장비 쪽이 움직였습니다.">
+<meta name="description" content="IEDM 2026이 12월 12일 샌프란시스코에서 개막했습니다. 2D 세션의 중심은 WSe2 p형 소자이며, 접촉 저항 약 120 Ω·μm, 게이트 스택 개선, 300 mm 소자의 첫 신뢰성(BTI) 평가가 발표됩니다. 재료 쪽에서는 Bi2Se3/WSe2 계면의 갭 상태를 이용한 정공 도핑(10¹⁴ cm⁻² 초과)과, 강유전 두 건(hBN을 끼운 초윤활 슬라이딩 강유전, 2인치 MOCVD β-In2Se3)이 눈에 띕니다. 배선 쪽은 IEDM에서 1.5 nm 두께 NbP 위상 준금속(약 30 μΩ·cm)과 선폭 10 nm PtCoO2">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../../assets/css/book.css?v=20261212-news">
@@ -21,145 +21,160 @@
       <div class="meta"><a class="chip" href="./index.html">← 주간 소식 모음</a></div>
     </header>
 <section class="news-key">
-  <h2>이번 주 핵심 3줄</h2>
+  <h2 id="s-key">이번 주 핵심 3줄</h2>
   <ol>
-    <li><strong>IEDM 2026(12/12~16, 샌프란시스코)이 열렸고 2D 세션의 무게중심은 WSe₂ p형 소자와 접촉·게이트 스택입니다.</strong> 접촉 저항 약 120 Ω·µm의 단층 WSe₂ 소자(Nexstrom·NUS), 삼성 SAIT의 인터레이어 없는 HfO₂ 2D GAAFET(846 µA/µm), imec의 300 mm WSe₂ pFET 첫 신뢰성(BTI) 평가가 나옵니다.</li>
-    <li><strong>p형 도핑과 슬라이딩 강유전에서 재료 쪽 진전이 있었습니다.</strong> Bi₂Se₃/WSe₂ 이종구조의 갭 상태로 정공 10¹⁴ cm⁻² 이상을 넣은 Nature Electronics 논문, hBN 한 층을 끼워 스위칭 장벽을 약 10분의 1로 낮춘 초윤활 슬라이딩 강유전 프리프린트, 3R-MoS₂ 스위칭 중 적층 도메인을 X선으로 직접 본 Nano Letters 논문이 나왔습니다.</li>
-    <li><strong>산업화는 성장 장비 쪽에서 움직였습니다.</strong> Nexstrom이 대만 ITRI에 웨이퍼 스케일 WSe₂ CVD 장비를 설치했고, CDimension은 400 °C 미만 성장을 내세운 MOCVD 장비를 출시했습니다. 배선 쪽에서는 TSMC의 400 °C 내열 NiBi 접촉이 눈에 띄며, 그래핀·2D 배리어/라이너를 직접 다룬 신규 논문은 이번 주 확인하지 못했습니다.</li>
+    <li>IEDM 2026이 12월 12일 샌프란시스코에서 개막했습니다. 2D 세션의 중심은 WSe<sub>2</sub> p형 소자이며, 접촉 저항 약 120 Ω·μm, 게이트 스택 개선, 300 mm 소자의 첫 신뢰성(BTI) 평가가 발표됩니다.</li>
+    <li>재료 쪽에서는 Bi<sub>2</sub>Se<sub>3</sub>/WSe<sub>2</sub> 계면의 갭 상태를 이용한 정공 도핑(10<sup>14</sup> cm<sup>−2</sup> 초과)과, 강유전 두 건(hBN을 끼운 초윤활 슬라이딩 강유전, 2인치 MOCVD β-In<sub>2</sub>Se<sub>3</sub>)이 눈에 띕니다.</li>
+    <li>배선 쪽은 IEDM에서 1.5 nm 두께 NbP 위상 준금속(약 30 μΩ·cm)과 선폭 10 nm PtCoO<sub>2</sub> 배선이 발표되고, 장비 쪽은 CDimension이 400 °C 미만 성장용 MOCVD 장비를 내놨습니다.</li>
   </ol>
 </section>
 
 <section class="news-top">
-  <h2>주목할 논문 Top 3</h2>
-  <div class="news-items">
+  <h2 id="s-top">주목할 논문 Top 3</h2>
 
-    <article class="news-item">
-      <div class="news-meta"><span class="news-rank">Top 1</span><span>Nature Electronics · 2026-12-01 온라인</span></div>
-      <h3>Semiconductor-induced gap states for hole doping in two-dimensional p-type semiconductors</h3>
-      <p>Bo Tong, Yi-Chi Zhang, Wencai Ren 등. WSe₂ 위에 2D Bi₂Se₃를 올려 이종구조를 만들면 두 물질의 오비탈 혼성으로 WSe₂ 밴드갭 안에 새로운 상태가 생기고, 이 상태가 전자를 받아 가는 억셉터로 작동해 가전자대에 정공을 대량으로 남긴다는 내용입니다. 초록 기준 정공 밀도는 10¹⁴ cm⁻²를 넘습니다. 치환 도핑이 어려운 2D 반도체에서 격자를 건드리지 않고 축퇴 수준의 p형 도핑을 얻는 경로라는 점이 의미 있고, p형 접촉 저항 문제와 바로 연결됩니다. 이동도·온 전류 같은 소자 수치와 WS₂, MoTe₂ 확장 결과가 2차 요약에 언급되지만 원문 페이지를 열지 못해 여기에는 적지 않았습니다. Bi₂Se₃ 층의 형성 방법과 열 안정성, 채널 영역과 접촉 영역을 선택적으로 도핑할 수 있는지가 남은 질문입니다.</p>
-      <p class="news-gloss">정공 도핑: 전류를 나르는 양전하 운반자(정공)를 늘리는 것. 금속과 맞닿는 부분의 정공이 많을수록 전류가 들어가는 입구 저항(접촉 저항)이 낮아집니다.</p>
-      <a class="news-link" href="https://doi.org/10.1038/s41928-026-01739-5">doi.org/10.1038/s41928-026-01739-5</a>
-    </article>
+  <article class="news-item">
+    <p class="news-meta">Nature Electronics · 2026-12-01 <span class="news-tag">Top 1</span></p>
+    <h3>Semiconductor-induced gap states for hole doping in two-dimensional p-type semiconductors</h3>
+    <div class="news-figlink">
+      <p><a href="https://www.nature.com/articles/s41928-026-01739-5">대표 피규어 보기 (논문 페이지)</a> · 구독형 논문이라 그림은 넣지 않았습니다.</p>
+      <p>논문 페이지가 열리지 않아 그림을 직접 확인하지 못했습니다. 초록 내용대로라면 첫 그림은 Bi<sub>2</sub>Se<sub>3</sub>/WSe<sub>2</sub> 이종구조의 밴드 정렬과, WSe<sub>2</sub> 밴드갭 안에 새로 생기는 상태를 보여줄 것입니다.</p>
+      <p class="news-look">이 그림에서 볼 점: 갭 상태가 가전자대 꼭대기에서 얼마나 가까운 에너지에 놓이는지, 그리고 그 상태가 계면 한 층에 국한되는지.</p>
+    </div>
+    <p>Bo Tong, Yi-Chi Zhang, Wencai Ren 등은 2D Bi<sub>2</sub>Se<sub>3</sub>를 WSe<sub>2</sub> 위에 올려 두 물질의 오비탈이 섞이게 하고, 그 결과 WSe<sub>2</sub> 밴드갭 안에 생기는 상태를 전자 받개(acceptor)로 썼습니다. 저자들은 이를 금속 유도 갭 상태(MIGS)에 빗대어 반도체 유도 갭 상태라고 부릅니다. 갭 상태가 가전자대의 전자를 받아 가면서 WSe<sub>2</sub>에 10<sup>14</sup> cm<sup>−2</sup>가 넘는 정공이 생깁니다. 치환 도핑이나 표면 산화(WO<sub>x</sub>)와 달리 격자를 건드리지 않고 반데르발스 계면만으로 축퇴 수준의 도핑을 얻는다는 점이 의미가 있습니다. 보통은 페르미 준위 고정의 원인으로 피하려던 갭 상태를 도핑 수단으로 뒤집어 쓴 발상이기도 합니다. 남은 질문은 Bi<sub>2</sub>Se<sub>3</sub> 층의 열 안정성(후속 공정 400 °C 부근), 웨이퍼 스케일 증착 방법, 접촉 영역에만 선택적으로 넣는 집적 방식입니다. 접촉 저항과 구동 전류 수치는 본문을 열지 못해 적지 않았습니다.</p>
+    <p class="news-gloss">용어: 정공 도핑은 p형 트랜지스터에서 전류를 나르는 양전하 캐리어의 농도를 높이는 일입니다. 접촉 저항은 금속 전극과 채널 사이를 전류가 건널 때 생기는 저항으로, 채널이 짧아질수록 소자 전체 저항에서 차지하는 몫이 커집니다.</p>
+    <p class="news-link">원문: <a href="https://doi.org/10.1038/s41928-026-01739-5">doi.org/10.1038/s41928-026-01739-5</a></p>
+  </article>
 
-    <article class="news-item">
-      <div class="news-meta"><span class="news-rank">Top 2</span><span>arXiv:2612.13844 (cond-mat.mes-hall) · 2026-12-08</span><span class="news-tag pre">프리프린트 · 동료평가 전</span></div>
-      <h3>Observation of superlubric sliding ferroelectricity</h3>
-      <p>Zhen Yang, Kin Fai Mak, Jie Shan, David A. Muller, Kenji Yasuda 등. 나란히 정렬한 MoS₂ 두 층 사이에 단층 hBN을 끼운 MoS₂/hBN/MoS₂ 구조에서 상온 강유전 스위칭을 보였습니다. 격자가 맞지 않는(비정합) 계면이라 층이 미끄러질 때 넘어야 하는 적층 에너지 장벽과 스위칭 에너지가 각각 약 한 자릿수 줄었고, 층간 분극 전위는 이중층 MoS₂의 약 4분의 1을 유지합니다. hBN 스페이서를 180° 돌리면 같은 MoS₂ 적층에서도 분극 방향이 뒤집혀, hBN이 단순한 간격재가 아니라 분극 형성에 직접 관여함을 보여 줍니다. operando TEM과 KPFM으로 구조와 분극을 확인했고 강유전 트랜지스터로 메모리 동작까지 시연했습니다. 박리·적층 시료 기반이라 성장으로 구현 가능한지, 분극이 4분의 1로 줄어든 상태에서 메모리 창과 유지 특성이 충분한지는 본문 확인이 필요합니다.</p>
-      <p class="news-gloss">강유전 트랜지스터(FeFET): 게이트 쪽 분극 방향에 따라 채널이 켜지는 전압이 달라지는 소자. 분극 방향을 0과 1로 써서 전원이 꺼져도 정보가 남습니다.</p>
-      <a class="news-link" href="https://arxiv.org/abs/2612.13844">arxiv.org/abs/2612.13844</a>
-    </article>
+  <article class="news-item">
+    <p class="news-meta">arXiv:2612.13844 · 2026-12-08 <span class="news-tag">Top 2</span><span class="news-tag">프리프린트 · 동료평가 전</span></p>
+    <h3>Observation of superlubric sliding ferroelectricity</h3>
+    <div class="news-figlink">
+      <p><a href="https://arxiv.org/abs/2612.13844">대표 피규어 보기 (arXiv 초록 페이지, HTML·PDF 링크 포함)</a> · arXiv 기본 라이선스(재사용 불가)라 그림은 넣지 않았습니다.</p>
+      <p>조회 한도에 걸려 본문 그림은 직접 확인하지 못했습니다. 초록에 따르면 핵심 그림은 MoS<sub>2</sub>/hBN/MoS<sub>2</sub> 적층 구조와, 전기장을 걸며 찍은 operando TEM 및 KPFM(표면 전위) 스위칭 결과입니다.</p>
+      <p class="news-look">이 그림에서 볼 점: hBN을 180° 돌렸을 때 같은 MoS<sub>2</sub> 적층에서 표면 전위 부호가 뒤집히는지.</p>
+    </div>
+    <p>Zhen Yang, Kenji Yasuda 등은 나란히 정렬한 MoS<sub>2</sub> 두 층 사이에 단층 hBN을 끼워, 격자가 맞지 않는(비정합) 계면에서도 슬라이딩 강유전이 나타남을 보였습니다. operando TEM과 KPFM으로 상온 분극 반전을 확인했고, 기억 동작을 하는 강유전 트랜지스터도 만들었습니다. 이 구조는 이중층 MoS<sub>2</sub>가 갖는 층간 분극 전위의 약 4분의 1을 유지하면서, 적층 에너지 장벽과 스위칭 에너지는 각각 약 10분의 1로 줄었습니다. hBN을 180° 돌리면 분극 방향이 뒤집혀, 분극 형성에 hBN이 직접 관여한다는 점도 드러났습니다. 슬라이딩 강유전의 약점인 도메인벽 고정(아래 3R-MoS<sub>2</sub> X선 논문 참조)을 계면 설계로 낮출 수 있다는 방향을 제시합니다. 다만 분극 크기가 4분의 1로 줄어든 만큼 읽기 여유가 충분한지, 유지 시간과 반복 내구성은 어떤지는 초록에 나오지 않습니다.</p>
+    <p class="news-gloss">용어: 슬라이딩 강유전은 층이 옆으로 미끄러지면서 적층 순서가 바뀌고 그에 따라 수직 분극이 뒤집히는 현상입니다. 강유전 트랜지스터는 이 분극 방향을 0과 1로 써서 전원을 꺼도 상태가 남는 메모리 소자입니다.</p>
+    <p class="news-link">원문: <a href="https://arxiv.org/abs/2612.13844">arxiv.org/abs/2612.13844</a></p>
+  </article>
 
-    <article class="news-item">
-      <div class="news-meta"><span class="news-rank">Top 3</span><span>Nano Letters · 2026-12-09 온라인</span></div>
-      <h3>Nanoscale X-ray Imaging Reveals Structural Pinning Barriers in 3R-MoS₂ Sliding Ferroelectricity</h3>
-      <p>Tugba Isik 등. 삼중층 3R-MoS₂ 듀얼 게이트 소자에 전기장을 걸면서 주사 X선 회절 현미경(SXDM)으로 적층 순서를 그 자리에서 지도화했습니다. 적층에 민감한 브래그 반사를 이용해 ABC, CBA 도메인과 중간 적층(ABA/CBC)을 공간 분해해 구분했고, 스위칭이 어떤 국소 경로로 진행되며 어디에서 고정(피닝)되는지에 대한 구조적 증거를 제시합니다. 지금까지 전기·광학 신호로 간접 추정하던 분극 반전 경로를 구조로 직접 본 첫 사례라고 저자들은 밝히고 있습니다. 봉지된 소자 내부를 비파괴로 볼 수 있다는 점에서 3R 상 결함·도메인 연구의 분석 도구로도 가치가 있습니다. 초록에 정량 수치가 없어 공간 분해능과 피닝 장벽 크기는 적지 않았고, 피닝의 원인이 변형인지 결함인지 계면 오염인지가 핵심 질문으로 남습니다.</p>
-      <a class="news-link" href="https://doi.org/10.1021/acs.nanolett.6c04326">doi.org/10.1021/acs.nanolett.6c04326</a>
-    </article>
-
-  </div>
+  <article class="news-item">
+    <p class="news-meta">arXiv:2611.33405 · 2026-11-26 <span class="news-tag">Top 3</span><span class="news-tag">프리프린트 · 동료평가 전</span></p>
+    <h3>Unveiling ferroelectricity in wafer-scale beta-phase In<sub>2</sub>Se<sub>3</sub></h3>
+    <div class="news-figlink">
+      <p><a href="https://arxiv.org/pdf/2611.33405">대표 피규어 보기 (arXiv PDF, Fig. 1)</a> · 라이선스를 확인하지 못해 그림은 넣지 않았습니다.</p>
+      <p>Fig. 1은 β-In<sub>2</sub>Se<sub>3</sub>의 5원자층(QL) 결정 구조, 두 분극 상태 사이의 이중 우물 에너지 곡선, 사파이어 위 2인치 웨이퍼 사진을 보여줍니다. 이어서 기록·소거 상태의 단면 HAADF-STEM 사진과 원자 변위 벡터 지도를 나란히 놓았습니다.</p>
+      <p class="news-look">이 그림에서 볼 점: 가운데 Se 층의 변위가 수 pm 수준인데도 기록·소거 상태에서 방향이 반대로 찍히는지.</p>
+    </div>
+    <p>Kyungmin Yang, Seunguk Song, Deep Jariwala 등(펜실베이니아대, IBS, 성균관대, KIST)은 중심대칭이라 상유전으로 분류되던 β-In<sub>2</sub>Se<sub>3</sub>가 실제로는 쌍안정 분극을 가진다고 보고했습니다. 박막은 TMIn과 DMSe를 쓰는 MOCVD로 525 °C, 100 Torr에서 2인치 c면 사파이어에 키웠고, 두께는 1.9~22.7 nm입니다. 분극의 근원은 QL 가운데 Se 층의 변위로, STEM 측정값은 약 3.0 pm과 −2.4 pm이고 DFT 값은 4.5 pm, 계산된 장벽은 화학식 단위당 127 meV입니다. 커패시터에서 항전계는 약 0.9~1.0 MV/cm(유전율 17 가정), 겉보기 잔류 분극은 약 11 μC/cm², 100개 소자의 스위칭 전압 변동계수는 약 4.3%, 내구성은 약 10<sup>7</sup>회였습니다. α상이 후공정 온도 범위에서 상변태를 겪는 문제를 β상으로 피하려는 접근이라는 점에서 의미가 있습니다. 한계도 저자들이 직접 밝혔습니다. 격자 분극 자체는 1~2 μC/cm² 수준이고 측정값은 누설과 차폐 전하가 섞인 상한이며, HfO<sub>2</sub> 게이트 소자의 이력은 전하 포획과 구분하지 못했고, 10년 유지는 1.3×10<sup>5</sup>초까지의 측정에서 외삽한 값입니다. 성장 온도 525 °C도 통상의 BEOL 한도(약 400 °C)보다 높습니다.</p>
+    <p class="news-gloss">용어: 항전계는 분극을 뒤집는 데 필요한 전기장, 잔류 분극은 전기장을 끈 뒤에도 남는 분극입니다. 메모리 윈도는 기록 상태와 소거 상태의 문턱 전압 차이로, 이 논문의 ZrO<sub>2</sub> 게이트 소자에서 ±5 V 구동 시 4.31 V였습니다.</p>
+    <p class="news-link">원문: <a href="https://arxiv.org/abs/2611.33405">arxiv.org/abs/2611.33405</a></p>
+  </article>
 </section>
 
 <section>
-  <h2>그 밖의 논문</h2>
-  <div class="news-items">
+  <h2 id="s-more">그 밖의 논문</h2>
 
-    <article class="news-item">
-      <h3>Wafer-scale single-crystalline graphene transferred from SiC exhibiting Landau quantization</h3>
-      <div class="news-meta"><span>Carbon 260, 121963 · 보도 2026-12-09 (Chalmers·Gothenburg 대)</span></div>
-      <p>SiC 위 에피택셜 그래핀에 아주 얇은 금속막을 입혀 떼어 내면 맨 위 한 층만 금속막과 함께 떨어지고 여분의 층은 SiC에 남는다는 선택적 전사법입니다. 지름 약 10 cm 웨이퍼까지 적용했고, 약 1 cm 크기 소자에서 반정수 양자 홀 효과를 관측해 전사 후 품질을 확인했습니다. 금속 종류와 두께는 보도 자료에 나오지 않습니다.</p>
-      <p class="news-gloss">양자 홀 효과: 강한 자기장에서 저항이 계단처럼 정해진 값으로 고정되는 현상. 큰 면적에서 관측되면 결함과 불균일이 매우 적다는 뜻입니다.</p>
-      <a class="news-link" href="https://doi.org/10.1016/j.carbon.2026.121963">doi.org/10.1016/j.carbon.2026.121963</a>
-    </article>
+  <article class="news-item">
+    <p class="news-meta">Nano Letters · 2026-12-09 (온라인)</p>
+    <h3>Nanoscale X-ray Imaging Reveals Structural Pinning Barriers in 3R-MoS<sub>2</sub> Sliding Ferroelectricity</h3>
+    <div class="news-figlink">
+      <p><a href="https://doi.org/10.1021/acs.nanolett.6c04326">대표 피규어 보기 (논문 페이지, TOC 그림)</a> · 구독형 논문이라 그림은 넣지 않았습니다.</p>
+      <p>초록에 따르면 대표 그림은 전기장을 바꿔 가며 주사 X선 회절 현미경(SXDM)으로 찍은 삼중층 3R-MoS<sub>2</sub>의 적층 도메인 지도입니다. 그림 자체는 직접 확인하지 못했습니다.</p>
+      <p class="news-look">이 그림에서 볼 점: 도메인벽이 멈춰 서는 선이 특정 결정 방향으로 나란한지.</p>
+    </div>
+    <p>Tugba Isik 등(아르곤 국립연구소, 노스웨스턴대)은 삼중층 3R-MoS<sub>2</sub>가 전기장으로 스위칭되는 동안 적층 순서를 in situ SXDM으로 지도화했습니다. 스위칭은 균일하지 않았고, 결정 방향을 따라 놓인 고정 장벽이 서로 다른 전기장에서 도메인벽을 붙잡았다 놓았습니다.</p>
+    <p class="news-link">원문: <a href="https://doi.org/10.1021/acs.nanolett.6c04326">doi.org/10.1021/acs.nanolett.6c04326</a></p>
+  </article>
 
-    <article class="news-item">
-      <h3>A Back-End-of-Line-Compatible Low-Damage Dual-Layer Encapsulation Strategy for Top-Gate MoS₂ Transistors</h3>
-      <div class="news-meta"><span>ACS Applied Materials &amp; Interfaces · 2026-12-10 온라인</span><span class="news-tag wire">배선 관련 · BEOL 호환 공정</span></div>
-      <p>상부 게이트 MoS₂ 트랜지스터를 BEOL 열예산 안에서 손상 없이 덮는 이중층 봉지 공정을 제안한 논문입니다. 초록 전문을 열지 못해 제목과 도입부만 확인했으며, 막 구성과 수치는 적지 않았습니다.</p>
-      <a class="news-link" href="https://doi.org/10.1021/acsami.6c09974">doi.org/10.1021/acsami.6c09974</a>
-    </article>
+  <article class="news-item">
+    <p class="news-meta">Nature Physics · 2026-12-08</p>
+    <h3>Hybridization-brightened interlayer 2p exciton state in bilayer MoS<sub>2</sub></h3>
+    <div class="news-figlink">
+      <p><a href="https://www.eurekalert.org/news-releases/1154914">대표 피규어 보기 (UC 리버사이드 보도자료의 그림)</a> · 구독형 논문이라 그림은 넣지 않았습니다.</p>
+      <p>보도자료 그림은 층간 2p 엑시톤의 파동함수를 그린 개념도입니다. 무지개색 곡면의 색이 파동함수의 위상을, 원형 화살표가 궤도 각운동량을 나타냅니다.</p>
+      <p class="news-look">이 그림에서 볼 점: 전자와 정공이 서로 다른 층에 놓인 층간 엑시톤이라는 점과, 위상이 한 바퀴 도는 p 궤도 모양.</p>
+    </div>
+    <p>Soonyoung Cha, Chun Hung Lui 등은 이중층 MoS<sub>2</sub>에 수직 전기장을 걸어, 평소에는 빛에 반응하지 않는 층간 2p 엑시톤을 밝은 엑시톤과 섞이게 해 광학적으로 관측했습니다. 엑시톤에도 수소 원자와 같은 궤도 상태가 있음을 2D 물질에서 실험으로 확인한 결과입니다. Nature Physics DOI는 확인하지 못해 보도자료와 프리프린트를 연결했습니다.</p>
+    <p class="news-gloss">용어: 엑시톤은 빛을 받아 생긴 전자와 정공이 서로 끌어당겨 묶인 쌍입니다.</p>
+    <p class="news-link">원문: <a href="https://www.eurekalert.org/news-releases/1154914">보도자료</a> · <a href="https://doi.org/10.21203/rs.3.rs-6734783/v1">프리프린트 doi.org/10.21203/rs.3.rs-6734783/v1</a></p>
+  </article>
 
-  </div>
+  <article class="news-item">
+    <p class="news-meta">2D Materials 13, 045039 · 2026-12-07 <span class="news-tag">오픈액세스 CC BY 4.0</span></p>
+    <h3>Conundrum edge orientation of hBN islands on Ir(111) resolved</h3>
+    <div class="news-figlink">
+      <p><a href="https://content.cld.iop.org/journals/2053-1583/13/4/045039/revision2/tdmaec3b8f9_hr.jpg">대표 피규어 보기 (Fig. 9)</a> · 재사용이 허용된 논문이지만 이미지 내려받기가 막혀 링크로 대신했습니다.</p>
+      <p>Fig. 9는 Ir(111) 표면의 두 가지 계단 방향 영역(I, II)에서 저온·중간·고온 구간별로 hBN 섬의 가장자리가 어느 방향을 택하는지 한 장에 정리한 요약도입니다.</p>
+      <p class="news-look">이 그림에서 볼 점: 온도가 오르면서 가장자리가 암체어형에서 지그재그형으로 넘어가는 경계.</p>
+    </div>
+    <p>Bene Poelsema, Harold Zandvliet, Arie van Houselt는 보라진으로 Ir(111) 위에 hBN을 키우며 LEEM과 μLEED로 섬의 가장자리 방향을 추적했습니다. 낮은 온도에서는 &lt;11–2&gt; 방향의 암체어형 가장자리가, 높은 온도에서는 &lt;1–10&gt; 방향의 지그재그형이 우세했습니다. 지그재그형이 선호되는 그래핀과 다른 이 거동은 hBN 단결정 성장에서 섬의 정렬과 병합을 설계할 때 참고가 됩니다.</p>
+    <p class="news-link">원문: <a href="https://doi.org/10.1088/2053-1583/aec3b8">doi.org/10.1088/2053-1583/aec3b8</a></p>
+  </article>
 </section>
 
 <section>
-  <h2>학회 소식: IEDM 2026 (12월 12~16일, 샌프란시스코)</h2>
-  <p style="margin-bottom:1.25rem;color:var(--muted);font-size:.93rem">아래 수치는 모두 공개된 기술 프로그램의 발표 요약에서 가져왔습니다. 논문 본문은 학회 후 IEEE Xplore에 올라옵니다. 2D 발표는 세션 6(12/14), 세션 12(12/15), 세션 32·41(12/16)에 모여 있습니다.</p>
-  <div class="news-items">
+  <h2 id="s-conf">학회 소식: IEDM 2026</h2>
+  <p class="news-note">12월 12일~16일, 샌프란시스코. 아래 내용과 수치는 공개된 기술 프로그램의 초록 요약에서 가져왔으며, 발표 본문은 아직 확인하지 못했습니다.</p>
 
-    <article class="news-item">
-      <h3>6-1 · 단층 WSe₂ pFET 접촉 저항 약 120 Ω·µm와 28 nm 노드급 2D CFET</h3>
-      <div class="news-meta"><span>Nexstrom · 싱가포르국립대 · 대만대</span></div>
-      <p>CVD 성장 단층 WSe₂ 소자에서 접촉 저항 약 120 Ω·µm, 온 전류 약 1.25 mA/µm(Vds = −1 V)를 보고합니다. 28 nm p형과 n형 소자가 게이트를 공유하는 2D CFET은 0.75 V에서 정적 전력 21 pW, 전압 이득 42.5 V/V입니다. p형 접촉은 2D 소자의 오랜 약점이었고, 이 값은 n형 MoS₂의 최고 수준에 가까워진 수치입니다.</p>
-      <p class="news-gloss">CFET: n형과 p형 트랜지스터를 옆이 아니라 위아래로 쌓아 면적을 줄이는 구조.</p>
-    </article>
+  <article class="news-item">
+    <p class="news-meta">Session 6 · 12월 14일 · 6-1, 6-2, 6-3</p>
+    <h3>WSe<sub>2</sub> p형 트랜지스터: 접촉 저항 약 120 Ω·μm와 게이트 스택 개선</h3>
+    <p>Nexstrom·NUS·국립대만대(6-1)는 CVD 단층 WSe<sub>2</sub> pFET에서 접촉 저항 약 120 Ω·μm, 구동 전류 약 1.25 mA/μm(V<sub>ds</sub> = −1 V)를 보고하고, 이를 바탕으로 게이트를 공유하는 2D CFET을 만들었습니다. 베이징대·둥난대(6-2)는 HfO<sub>2</sub>의 산소 공공을 이중 산화 PEALD와 SF<sub>6</sub>/O<sub>2</sub> 플라즈마로 메워 SS 약 60 mV/dec, 최대 트랜스컨덕턴스 882 μS/μm를 얻었습니다. imec·TSMC(6-3)는 자연 WO<sub>x</sub> 층과 ALD Al<sub>2</sub>O<sub>3</sub> 핵생성층을 비교했고, 증착 후 O<sub>2</sub> 어닐이 결정적이라고 밝혔습니다. 채널 길이 50 nm에서 과구동 1 V일 때 200 μA/μm입니다.</p>
+    <p class="news-gloss">용어: SS는 전류를 10배 바꾸는 데 필요한 게이트 전압으로, 상온 이론 한계가 약 60 mV/dec이며 작을수록 낮은 전압에서 잘 꺼집니다. CFET은 n형과 p형 트랜지스터를 위아래로 쌓아 면적을 줄이는 구조입니다.</p>
+    <p class="news-link">출처: <a href="https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf">IEDM 2026 Technical Program (PDF)</a></p>
+  </article>
 
-    <article class="news-item">
-      <h3>12-1 · 인터레이어 없는 HfO₂ 게이트 스택의 2D GAAFET</h3>
-      <div class="news-meta"><span>삼성전자 SAIT · 연세대</span></div>
-      <p>칼코겐을 질소로 치환하는 방식으로 반데르발스 계면을 유지한 채 HfO₂를 직접 올렸습니다. 게이트 길이 50 nm에서 온 전류 846 µA/µm, SS 61 mV/dec, DIBL 4 mV/V입니다. 2D 표면에는 ALD 핵생성 자리가 없어 보통 시드층을 끼우는데, 그 층을 없애 게이트 제어력을 높였다는 점이 핵심입니다.</p>
-      <p class="news-gloss">GAA: 게이트가 채널을 사방에서 감싸는 구조. SS: 전류를 10배 바꾸는 데 필요한 게이트 전압으로, 상온 이론 한계가 약 60 mV/dec입니다. DIBL: 드레인 전압이 채널 장벽을 낮춰 누설을 키우는 정도로, 작을수록 좋습니다.</p>
-    </article>
+  <article class="news-item">
+    <p class="news-meta">Session 6, 12 · 6-7, 6-8, 12-1, 12-2, 6-6 <span class="news-tag">BEOL 호환 접촉 포함</span></p>
+    <h3>MoS<sub>2</sub> 접촉 금속과 게이트 스택, 후면 집적</h3>
+    <p>삼성 SAIT(6-7)는 고온 전자빔 증착으로 준금속 Sb가 드러난 MoS<sub>2</sub> 위에만 (012) 배향으로 자라게 해, 리프트오프 없이 접촉 저항 약 370 Ω·μm를 얻었습니다. TSMC·NYCU 등(6-8)의 NiBi 합금 접촉은 500 °C까지 비저항 약 50 μΩ·cm를 유지하고 MoS<sub>2</sub> 위에서 400 °C까지 안정해, 후속 배선 공정의 열예산을 견디는 접촉 재료 후보입니다. 삼성 SAIT·연세대(12-1)는 칼코겐을 질소로 치환해 계면층 없이 HfO<sub>2</sub>를 올린 2D GAAFET에서 게이트 길이 50 nm 기준 구동 전류 846 μA/μm, SS 61 mV/dec, DIBL 4 mV/V를 보고했습니다. TSMC(12-2)는 MoS<sub>2</sub> n채널과 WSe<sub>2</sub> p채널 나노시트에서 에피택시 AlN 계면층과 비정질 HfO<sub>x</sub> 계면층을 비교했습니다. 베이징대 등(6-6)은 전면 FinFET과 후면 2D FET을 접촉 피치 65 nm로 묶은 양면 CMOS를 처음 시연했습니다.</p>
+    <p class="news-gloss">용어: GAAFET은 게이트가 채널을 사방에서 감싸는 구조입니다. DIBL은 드레인 전압이 문턱 전압을 끌어내리는 정도로, 작을수록 짧은 채널에서도 게이트가 채널을 잘 통제한다는 뜻입니다.</p>
+    <p class="news-link">출처: <a href="https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf">IEDM 2026 Technical Program (PDF)</a> · <a href="https://semihub.io/en/blog/iedm-2026-guide.html">SemiHub 프로그램 분석</a></p>
+  </article>
 
-    <article class="news-item">
-      <h3>6-8, 6-7 · MoS₂용 금속 접촉 두 건: NiBi 합금과 면적 선택 Sb</h3>
-      <div class="news-meta"><span>TSMC·NYCU 등 / 삼성전자 SAIT</span><span class="news-tag wire">배선 관련 · 열예산·금속 증착</span></div>
-      <p>TSMC는 에피택셜 NiBi 합금이 500 °C까지 비저항 약 50 µΩ·cm를 유지하고 400 °C에서 MoS₂와 반응하지 않는다고 보고합니다. 접촉 저항은 증착 직후 약 420, 400 °C 포밍 가스 1시간 열처리 후 약 550입니다(프로그램 표기 단위는 Ω·mm이며 Ω·µm의 오기로 보입니다). 기존 Bi·Sb 반금속 접촉은 녹는점이 낮아 BEOL 열처리를 견디지 못했는데, 그 한계를 합금화로 푼 접근입니다. 삼성 SAIT는 고온 전자빔 증착에서 Sb(01-12)가 노출된 MoS₂ 위에만 선택적으로 자라는 현상을 이용해 약 370 Ω·µm의 준오믹 접촉을 얻었습니다.</p>
-    </article>
+  <article class="news-item">
+    <p class="news-meta">Session 41, 32 · 12월 16일 · 41-1, 41-2, 32-4</p>
+    <h3>WSe<sub>2</sub> pFET 신뢰성 첫 평가와 MoS<sub>2</sub> 채널 강유전 NAND</h3>
+    <p>NYCU·TU Wien 등(41-1)은 EOT 1 nm 미만의 단층 WSe<sub>2</sub> 이중 게이트 pFET에서 최악 조건의 NBTI 스트레스(10 MV/cm, 1천 초, 상온) 뒤 문턱 전압 이동이 40 mV 미만이라고 보고했습니다. imec·TSMC·ASML(41-2)은 EUV로 만든 300 mm, 게이트 피치 50 nm 단층 WSe<sub>2</sub> pFET에서 10년 수명을 만족하는 최대 과구동 전압이 25 °C에서 1.1 V, 125 °C에서 0.41 V라고 밝혔습니다. 고온에서 허용 전압이 크게 줄어드는 점이 다음 과제입니다. 삼성 SAIT·연세대(32-4)는 단결정 단층 MoS<sub>2</sub>를 채널로 쓴 강유전 NAND에서 메모리 윈도 11 V 초과를, 200 mm 웨이퍼에 직접 성장한 MoS<sub>2</sub>로는 평균 10 V 초과를 얻었습니다.</p>
+    <p class="news-gloss">용어: BTI는 게이트에 전압과 열을 오래 가했을 때 문턱 전압이 서서히 이동하는 열화 현상이고, p형 소자에서 음의 게이트 전압으로 생기는 경우를 NBTI라고 합니다. EOT는 게이트 절연막 두께를 같은 정전용량의 SiO<sub>2</sub> 두께로 환산한 값입니다.</p>
+    <p class="news-link">출처: <a href="https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf">IEDM 2026 Technical Program (PDF)</a> · <a href="https://www.blog.baldengineering.com/2026/12/iedm-2026-imec-advances-300-mm.html">BALD Engineering 해설 (12월 9일)</a></p>
+  </article>
 
-    <article class="news-item">
-      <h3>32-4 · 단결정 단층 MoS₂ 채널 강유전 NAND, 메모리 창 11 V 이상</h3>
-      <div class="news-meta"><span>삼성전자 SAIT · 연세대</span></div>
-      <p>3D NAND의 폴리실리콘 채널을 단층 MoS₂로 바꾼 첫 시연입니다. 메모리 창이 11 V를 넘고, 200 mm 웨이퍼에 직접 성장한 MoS₂에서도 평균 10 V 이상입니다. 단극성 축적 모드로 동작해 교란이 없다고 설명합니다.</p>
-      <p class="news-gloss">메모리 창: 0과 1 상태의 문턱 전압 차이. 클수록 한 셀에 여러 비트를 구분해 담기 쉽습니다.</p>
-    </article>
-
-    <article class="news-item">
-      <h3>41-2, 41-1 · WSe₂ pFET 신뢰성(BTI) 첫 평가</h3>
-      <div class="news-meta"><span>imec·TSMC·ASML / NYCU·TU Wien</span></div>
-      <p>imec은 300 mm 웨이퍼에서 EUV로 만든 50 nm 게이트 피치 단층 WSe₂ pFET(W 하부 접촉, Al₂O₃/HfO₂/TiN 상부 게이트, CET 약 1.9 nm)의 BTI를 처음 다룹니다. 구체적인 열화 수치는 사전 공개 자료에 없습니다. 성능 시연에서 수명 평가로 넘어갔다는 점이 단계 변화입니다. 같은 세션에서 NYCU·TU Wien은 EOT 1 nm 미만 듀얼 게이트 소자의 BTI를 발표합니다.</p>
-      <p class="news-gloss">BTI: 게이트에 전압과 온도를 오래 걸었을 때 문턱 전압이 서서히 밀리는 현상. 게이트 절연막과 계면의 결함이 전하를 붙잡아 생기며, 소자 수명을 정합니다.</p>
-    </article>
-
-  </div>
-  <p style="margin-top:1.5rem;font-size:.93rem"><strong>배선 쪽 참고(2D 물질은 아님):</strong> 같은 학회에서 TSMC·대만대가 층상 델라포사이트 PtCoO₂ 배선(21-2, 선폭 10 nm까지 Cu/배리어보다 우수하다고 주장)을, Stanford·TSMC·Applied Materials가 위상 반금속 NbP의 두께 스케일링(34-6, 1.5 nm 두께에서 상온 약 30 µΩ·cm)을 발표합니다. 이방성 층상 도체와 표면 전도 물질이 Cu 대체 후보로 올라온 흐름입니다.</p>
-  <p class="news-link" style="margin-top:.75rem"><a href="https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf">IEDM 2026 기술 프로그램(PDF)</a> · <a href="https://www.blog.baldengineering.com/2026/12/iedm-2026-imec-advances-300-mm.html">41-2 해설(BALD Engineering)</a></p>
+  <article class="news-item">
+    <p class="news-meta">Session 34, 21 · 34-6, 21-2 <span class="news-tag wire">배선 관련</span></p>
+    <h3>Cu 이후 배선 후보: NbP 위상 준금속과 층상 PtCoO<sub>2</sub></h3>
+    <p>스탠퍼드·펜실베이니아주립대·TSMC·어플라이드 머티어리얼즈(34-6)는 위상 준금속 NbP가 두께 1.5 nm에서 상온 비저항 약 30 μΩ·cm에 이르고, 이 경향이 사파이어뿐 아니라 비정질 SiO<sub>2</sub> 위에서도 유지된다고 보고했습니다. 얇아질수록 비저항이 급증하는 Cu나 Ru와 반대 방향의 스케일링입니다. TSMC·국립대만대(21-2)는 고배향 PtCoO<sub>2</sub> 배선을 선폭 10 nm까지 평가해 Cu/배리어 조합보다 낫다고 밝혔고, 이유로 낮은 면내 비저항과 억제된 표면 산란을 들었습니다. 두 물질 모두 반데르발스 2D 물질은 아니지만, 배리어 없이 초박막에서 전도도를 유지하는 층상·표면 전도 도체라는 점에서 2D 배리어·라이너 연구와 같은 문제를 겨냥합니다. 선폭별 비저항 수치, 비아 저항, 전자이동 수명은 프로그램 초록에 없어 발표 후 확인이 필요합니다.</p>
+    <p class="news-link">출처: <a href="https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf">IEDM 2026 Technical Program (PDF)</a></p>
+  </article>
 </section>
 
 <section>
-  <h2>업계·뉴스</h2>
-  <div class="news-items">
+  <h2 id="s-news">업계·뉴스 소식</h2>
 
-    <article class="news-item">
-      <h3>Nexstrom, 대만 ITRI에 웨이퍼 스케일 WSe₂ CVD 장비 설치</h3>
-      <div class="news-meta"><span>2026-12-11 발표</span></div>
-      <p>싱가포르 Nexstrom(공동창업자 Lain-Jong Li 교수)이 콜드월 CVD 장비를 ITRI 신주 시설에 설치해 11월부터 초기 가동 중입니다. 다년 협력으로 반응기 설계와 레시피를 다듬어 런 간 재현성과 막 균일도를 높이고 파운드리 적용 자격을 갖추는 것이 목표입니다. 설치된 장비의 웨이퍼 크기는 발표문에 명시되지 않았습니다(회사의 주력 플랫폼은 300 mm). IEDM 6-1 발표와 같은 회사입니다.</p>
-      <a class="news-link" href="https://www.semiconductor-today.com/news_items/2026/dec/nexstrom-111226.shtml">Semiconductor Today 기사</a>
-    </article>
+  <article class="news-item">
+    <p class="news-meta">보도자료 · 2026-12-02 <span class="news-tag wire">배선 관련 · BEOL 열예산</span></p>
+    <h3>CDimension, 400 °C 미만 성장 2D용 MOCVD 장비 Venus 출시</h3>
+    <p>미국 새너제이의 CDimension이 2D 소재와 증착 장비를 외부에 공급하는 사업부 CHub를 만들고 첫 제품으로 단일 챔버 MOCVD 장비 Venus를 내놨습니다. BEOL 열예산인 400 °C 미만에서 MoS<sub>2</sub>, WSe<sub>2</sub> 등을 성장하며, 탐색용으로는 약 1,000 °C까지 올릴 수 있고 100 mm와 200 mm 사양이 있습니다. 보스턴 MRS Fall Meeting에서 공개됐고 케임브리지대가 평가 중입니다. 균일도나 결정 품질의 수치는 공개되지 않았습니다.</p>
+    <p class="news-link">출처: <a href="https://www.globenewswire.com/news-release/2026/12/02/3414290/0/en/cdimension-launches-chub-business-unit-to-accelerate-atomically-thin-2d-materials-for-next-gen-semiconductor-roadmaps.html">GlobeNewswire 보도자료</a> · <a href="https://semiconductor-today.com/news_items/2026/dec/cdimension-031226.shtml">Semiconductor Today</a></p>
+  </article>
 
-    <article class="news-item">
-      <h3>CDimension, 400 °C 미만 성장을 내세운 2D용 MOCVD 장비 "Venus" 출시</h3>
-      <div class="news-meta"><span>2026-12-02 발표 · MRS Fall Meeting 전시</span><span class="news-tag wire">배선 관련 · BEOL 열예산</span></div>
-      <p>MoS₂, WSe₂를 BEOL 열예산인 400 °C 아래에서 성장할 수 있다는 단일 챔버 MOCVD 장비로, 100 mm와 200 mm 사양이 있고 납기는 2~5개월입니다. 케임브리지대가 평가 중입니다. 저온 성장막의 결정성과 소자 수치는 보도 자료에 없어, 장비 사양 수준의 소식으로 보는 것이 맞습니다.</p>
-      <a class="news-link" href="https://www.globenewswire.com/news-release/2026/12/02/3414290/0/en/cdimension-launches-chub-business-unit-to-accelerate-atomically-thin-2d-materials-for-next-gen-semiconductor-roadmaps.html">보도 자료(GlobeNewswire)</a>
-    </article>
-
-  </div>
-</section>
-
-<section>
-  <h2>용어 한 줄 풀이</h2>
-  <dl class="news-terms">
-    <dt>접촉 저항 (Rc)</dt><dd>금속 전극에서 반도체 채널로 전류가 들어갈 때 생기는 저항. 채널이 짧아질수록 전체 저항에서 차지하는 비중이 커집니다. 단위 Ω·µm는 채널 폭 1 µm당 값입니다.</dd>
-    <dt>온 전류 (Ion)</dt><dd>트랜지스터가 켜졌을 때 폭 1 µm당 흐르는 전류. 회로 속도를 좌우합니다.</dd>
-    <dt>EOT / CET</dt><dd>게이트 절연막을 SiO₂로 환산한 두께. 얇을수록 게이트가 채널을 강하게 제어합니다.</dd>
-    <dt>pFET / nFET</dt><dd>정공이 흐르는 p형, 전자가 흐르는 n형 트랜지스터. 둘을 짝지어야 대기 전력이 낮은 CMOS 회로가 됩니다.</dd>
-    <dt>게이트 피치 (CGP)</dt><dd>이웃한 트랜지스터 게이트 사이의 간격. 집적도를 나타내는 기준 치수입니다.</dd>
-  </dl>
+  <article class="news-item">
+    <p class="news-meta">대학 발표 · 2026-12-09 · 논문은 Carbon 260, 121963 (2026)</p>
+    <h3>찰머스공대, SiC에서 키운 4인치 단결정 그래핀을 한 번에 박리·전사</h3>
+    <div class="news-figlink">
+      <p><a href="https://research.chalmers.se/publication/553550/file/553550_Fulltext.pdf">대표 피규어 보기 (찰머스 저장소의 논문 전문)</a> · 라이선스를 확인하지 못해 그림은 넣지 않았습니다.</p>
+      <p>눈여겨볼 그림은 전사된 그래핀의 자기수송 측정 결과입니다. 자기장에 따른 세로 저항의 슈브니코프–드하스 진동과 홀 저항의 반정수 양자 홀 평탄 구간이 나옵니다.</p>
+      <p class="news-look">이 그림에서 볼 점: 진동이 채움 인자 74까지 이어지는지, cm 크기 소자에서도 양자 홀 평탄 구간이 유지되는지.</p>
+    </div>
+    <p>4H-SiC(0001)에서 에피택시로 키운 그래핀 위에 얇은 금속막을 입혀 떼어 내면, 맨 위 단층만 금속막을 따라 올라오고 다층 조각은 SiC에 남습니다. 계산에 따르면 폭이 충분히 좁은 다층 영역은 위층 그래핀보다 SiC에 더 강하게 붙기 때문입니다. 전사 후에도 채움 인자 74까지의 슈브니코프–드하스 진동과 cm 크기 결정의 반정수 양자 홀 효과가 관측됐고, 재활용 4인치 SiC 웨이퍼로 확장성을 확인했습니다.</p>
+    <p class="news-link">출처: <a href="https://www.eurekalert.org/news-releases/1154571">찰머스공대 보도자료</a> · 원문: <a href="https://doi.org/10.1016/j.carbon.2026.121963">doi.org/10.1016/j.carbon.2026.121963</a></p>
+  </article>
 </section>
 
 <div class="news-foot">
-  <p>확인 범위: Nature Electronics와 ACS 논문은 출판사 페이지가 열리지 않아 출판사 초록 요약과 PubMed 기록으로 확인했습니다. 직접 확인하지 못한 수치는 싣지 않았습니다. IEDM 항목은 학회 전 공개된 프로그램 요약 기준입니다.</p>
-  <p>이번 주에 찾지 못한 것: 그래핀 배선, 2D 배리어·라이너·캡핑을 직접 다룬 신규 논문이나 프리프린트, VLSI·IITC 관련 새 공지.</p>
+  <p>그림은 재사용이 허용된 경우에만 싣습니다. 이번 회차는 모두 원문 그림 링크와 설명으로 대신했습니다.</p>
+  <p>읽지 못한 페이지: Nature Electronics 논문 본문, arXiv:2612.13844 본문. 두 항목의 요약은 초록과 목록 페이지에서 확인한 내용만 담았습니다. 프리프린트는 동료평가 전 결과입니다.</p>
 </div>
   </article>
 </main>

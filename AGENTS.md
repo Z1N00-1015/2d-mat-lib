@@ -32,7 +32,9 @@
   - `<section class="news-key"><h2>이번 주 핵심 3줄</h2><ol><li>…</li></ol></section>`
   - 절 제목은 `<h2>`(예: 주목할 논문 Top 3, 그 밖의 논문, 학회 소식, 업계·뉴스, 용어 한 줄 풀이). Top 3 절은 `<section class="news-top">`로 감싼다.
   - 항목 묶음 `<div class="news-items">` 안에 항목마다 `<article class="news-item">`: `<div class="news-meta">`(저널·날짜 `<span>`, 순위 `<span class="news-rank">Top 1</span>`, 표시 `<span class="news-tag pre">프리프린트 · 동료평가 전</span>`·`<span class="news-tag wire">배선 관련</span>`) → `<h3>` 제목 → `<p>` 요약 → `<p class="news-gloss">` 용어 풀이 → `<a class="news-link" href="…">` 원문.
-  - 그림은 재사용이 허용된(CC BY 등) 것만 `<figure class="news-fig"><img src="data:…" alt="…"><figcaption>출처·라이선스</figcaption></figure>`로 넣는다. 아니면 그림 링크와 설명 문장으로 대신한다.
+  - 그림은 재사용이 허용된(CC BY 등) 것만 `<figure class="news-fig"><img src="data:…" alt="…"><figcaption>출처·라이선스</figcaption></figure>`로 넣는다. 아니면 `<div class="news-figlink">` 안에 그림 링크 `<p><a href="…">대표 피규어 보기</a></p>`, 그림 설명 `<p>`, `<p class="news-look">이 그림에서 볼 점: …</p>`을 넣는다.
+  - 항목의 저널·날짜 줄은 `<p class="news-meta">`로 써도 되고, 원문 링크 줄은 `<p class="news-link">원문: <a …></p>`로 써도 된다. 절 안의 짧은 안내는 `<p class="news-note">`.
+  - 실행 환경이나 작업 과정에 대한 말(내려받기 실패, 재실행 여부 등)은 본문에 쓰지 않는다.
   - 용어 풀이 `<dl class="news-terms">`, 맨 끝 확인 범위 메모 `<div class="news-foot"><p>…</p></div>`.
 - 태그는 `data/news.json`에 이미 있는 표기를 다시 쓰고, 화학식은 아래첨자 없이 쓴다(WSe2, MoS2).
 - 커밋 메시지는 `[claude] 주간 소식 YYYY-MM-DD 추가`. 이 정기 추가는 `HANDOFF.md`와 `data/changelog.json`에 기록하지 않는다(형식이나 도구를 바꿀 때만 기록).
