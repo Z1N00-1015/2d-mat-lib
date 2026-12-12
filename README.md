@@ -63,9 +63,7 @@
 
 ## 논문 데이터
 
-`data/papers.json`은 Mac의 로컬 논문 DB에서 생성합니다. 분석실에서 바뀐 내용을 `DB_저장.command`로 비공개 `lab-paper-library` 저장소에 저장하면, 이 저장소의 GitHub Actions가 5분마다 DB를 읽어 서지정보와 검토 완료 데이터만 내보내고 GitHub Pages를 갱신합니다. Actions 탭에서 `Sync research paper database`를 수동 실행할 수도 있습니다. 원문 인용, AI 요약, 검토 대기 값과 PDF는 공개 JSON에 포함되지 않습니다.
-
-이 동기화에는 `2d-mat-lib` 저장소의 Actions secret `LAB_PAPER_LIBRARY_READ_TOKEN`이 필요합니다. 이 토큰은 비공개 `lab-paper-library` 저장소를 읽기만 합니다. 로컬 DB를 저장한 뒤 보통 5분 안에 새 데이터가 사이트에 배포됩니다.
+`data/papers.json`은 비공개 `lab-paper-library` 저장소의 `public_export.py`가 만든 공개용 데이터입니다(서지정보와 검토 완료 데이터만 포함). 자동 동기화는 2026-12-12에 중단했으며, 현재 파일은 2026-10-22에 내보낸 상태로 고정되어 있습니다. 갱신하려면 `lab-paper-library`에서 `python3 public_export.py --out <이 저장소>/data/papers.json`을 실행한 뒤 커밋·푸시합니다.
 
 ## 로컬 실행
 

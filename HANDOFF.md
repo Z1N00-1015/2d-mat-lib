@@ -1,6 +1,10 @@
 # 작업 인계 기록
 
 ## 2026-12-12 · claude
+- 변경: 논문 DB 자동 동기화 워크플로 `.github/workflows/sync-paper-data.yml`을 삭제(사용자 요청). `LAB_PAPER_LIBRARY_READ_TOKEN`이 11월 중순부터 ‘Bad credentials’로 거부되어 예약 실행이 계속 실패하고 있었음. README의 논문 데이터 설명을 수동 갱신 방법으로 교체.
+- 남은 일/주의: `data/papers.json`은 2026-10-22 내보내기(76편)로 고정. 갱신은 `lab-paper-library`의 `public_export.py`를 직접 실행해 커밋. 저장소 Actions secret `LAB_PAPER_LIBRARY_READ_TOKEN`은 더 쓰이지 않으므로 사용자가 지워도 됨. 일반 배포(`deploy.yml`)는 그대로.
+
+## 2026-12-12 · claude
 - 변경: 새 분야 ‘VII. 주간 소식’ 추가. `chapters/news/index.html`(모음·검색), 첫 회차 `chapters/news/2026-12-12.html`, 목록 `data/news.json`, 표시 모듈 `assets/js/news.js`(`news-index`), 회차 추가 도구 `tools/add_news.py`, `book.css`에 `news-*` 스타일. `book-runtime.js`의 `FIELDS`·`MODULES`에 등록하고 런타임 캐시 버전을 `20261212-news`로 통일(HTML 전체와 hub·home-search·site-updates의 import).
 - 운영: 매주 금요일 밤 예약 작업(Claude)이 새 회차를 `tools/add_news.py`로 추가하고 `main`에 푸시한다. 규칙은 `AGENTS.md`의 ‘주간 소식(자동 게시)’ 절. 정기 추가는 이 파일에 기록하지 않는다.
 - 확인: 로컬 서버에서 모음·회차 페이지 렌더링, 사이드바·절 목차 표시 확인(데스크톱 폭, 라이트 테마). 다크·모바일 폭은 확인하지 않음.
