@@ -88,6 +88,14 @@ export const FIELDS = [
         desc: '분류별 문서 목록과 검색, 아직 없는 문서를 확인합니다.', labs: [] },
     ],
   },
+  {
+    id: 'news', n: 'VII', title: '주간 소식', en: 'WEEKLY DIGEST',
+    desc: '2D 물질 분야의 새 논문·학회 발표·업계 소식을 매주 정리합니다.',
+    chapters: [
+      { id: 'index', n: '00', title: '주간 소식 모음', group: '소식',
+        desc: '회차별 핵심 요약과 다룬 항목을 주제어로 찾아봅니다.', labs: [] },
+    ],
+  },
 ];
 
 const MODULES = {
@@ -99,6 +107,7 @@ const MODULES = {
   raman: './raman.js?v=20261020i', 'tem-moire': './tem-moire.js?v=20261023-overlap-controls',
   hypotaxy: './hypotaxy.js?v=20261020h', 'home-lineup': './home-materials.js?v=20261025-card-links',
   lineup: './lineup.js?v=20261023-2d-only', 'wiki-index': './wiki-index.js?v=20261027-wiki',
+  'news-index': './news.js?v=20261212-news',
 };
 
 const LOGO = '<svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="bslg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a6cf0"/><stop offset="1" stop-color="#1fb3a3"/></linearGradient></defs><rect x="2" y="2" width="28" height="28" rx="8" fill="url(#bslg)"/><g fill="none" stroke="#fff" stroke-width="1.6" stroke-opacity=".9"><path d="M16 7.5l7.4 4.25v8.5L16 24.5l-7.4-4.25v-8.5z"/></g><circle cx="16" cy="16" r="2.6" fill="#fff"/></svg>';

@@ -1,5 +1,11 @@
 # 작업 인계 기록
 
+## 2026-12-12 · claude
+- 변경: 새 분야 ‘VII. 주간 소식’ 추가. `chapters/news/index.html`(모음·검색), 첫 회차 `chapters/news/2026-12-12.html`, 목록 `data/news.json`, 표시 모듈 `assets/js/news.js`(`news-index`), 회차 추가 도구 `tools/add_news.py`, `book.css`에 `news-*` 스타일. `book-runtime.js`의 `FIELDS`·`MODULES`에 등록하고 런타임 캐시 버전을 `20261212-news`로 통일(HTML 전체와 hub·home-search·site-updates의 import).
+- 운영: 매주 금요일 밤 예약 작업(Claude)이 새 회차를 `tools/add_news.py`로 추가하고 `main`에 푸시한다. 규칙은 `AGENTS.md`의 ‘주간 소식(자동 게시)’ 절. 정기 추가는 이 파일에 기록하지 않는다.
+- 확인: 로컬 서버에서 모음·회차 페이지 렌더링, 사이드바·절 목차 표시 확인(데스크톱 폭, 라이트 테마). 다크·모바일 폭은 확인하지 않음.
+- 남은 일: 없음.
+
 ## 2026-10-30 · codex
 - 변경: 위키에 이동도 페이지(정의, FET/Hall/4단자/TLM 측정, 응용별 benchmark, 측정 도식)와 van der Waals epitaxy 페이지(장점, h-BN/SnS 및 MoS₂/WS₂·WSe₂ 사례)를 추가. 접촉 저항/TLM·4단자 설명을 분석법 장에 연결.
 - 정리: HAADF imaging, HRTEM, FFT, Raman shift, DF-TEM, SAED, STEM, chemical shift, monolithic 3D integration, DIBL, memory window, scale length, thermal budget, subthreshold swing, NCFET, low-k dielectric, BEOL, BSPDN을 표준 영문 표기로 정리. 기계적 박리·상향식/하향식 합성·이온 삽입·액상 박리·camera length·온 전류 밀도 위키 문서와 용어 사전 항목 삭제. 참여 논문은 별도 배지·강조 없이 목록 순서로만 우선 표시.

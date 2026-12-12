@@ -1,0 +1,48 @@
+{
+  "issues": [
+    {
+      "date": "2026-12-12",
+      "title": "2차원물질 주간 소식 2026-12-12",
+      "url": "chapters/news/2026-12-12.html",
+      "summary": [
+        "IEDM 2026 2D 세션의 중심은 WSe₂ p형 소자와 접촉·게이트 스택입니다.",
+        "p형 도핑(Bi₂Se₃/WSe₂)과 슬라이딩 강유전(hBN 삽입, 3R-MoS₂ X선 관찰)에서 재료 쪽 진전이 있었습니다.",
+        "Nexstrom의 WSe₂ CVD 장비 설치, CDimension의 저온 MOCVD 장비 출시 등 성장 장비 쪽이 움직였습니다."
+      ],
+      "items": [
+        "Semiconductor-induced gap states for hole doping in two-dimensional p-type semiconductors (Nature Electronics)",
+        "Observation of superlubric sliding ferroelectricity (arXiv 프리프린트)",
+        "Nanoscale X-ray Imaging Reveals Structural Pinning Barriers in 3R-MoS₂ Sliding Ferroelectricity (Nano Letters)",
+        "Wafer-scale single-crystalline graphene transferred from SiC exhibiting Landau quantization (Carbon)",
+        "A Back-End-of-Line-Compatible Low-Damage Dual-Layer Encapsulation Strategy for Top-Gate MoS₂ Transistors (ACS AMI)",
+        "IEDM 6-1: 단층 WSe₂ pFET 접촉 저항과 28 nm 노드급 2D CFET",
+        "IEDM 12-1: 인터레이어 없는 HfO₂ 게이트 스택의 2D GAAFET",
+        "IEDM 6-8, 6-7: MoS₂용 금속 접촉 — NiBi 합금과 면적 선택 Sb",
+        "IEDM 32-4: 단결정 단층 MoS₂ 채널 강유전 NAND",
+        "IEDM 41-2, 41-1: WSe₂ pFET 신뢰성(BTI) 첫 평가",
+        "Nexstrom, 대만 ITRI에 웨이퍼 스케일 WSe₂ CVD 장비 설치",
+        "CDimension, 400 °C 미만 성장 2D용 MOCVD 장비 출시"
+      ],
+      "tags": [
+        "WSe2",
+        "MoS2",
+        "3R-MoS2",
+        "hBN",
+        "그래핀",
+        "p형 도핑",
+        "접촉 저항",
+        "슬라이딩 강유전",
+        "전사",
+        "게이트 스택",
+        "CFET",
+        "강유전 NAND",
+        "신뢰성",
+        "BEOL 호환",
+        "CVD",
+        "MOCVD",
+        "저온 성장",
+        "IEDM"
+      ]
+    }
+  ]
+}

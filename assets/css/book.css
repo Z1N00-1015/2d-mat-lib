@@ -1058,3 +1058,48 @@ table.gloss-table .empty { text-align: center; color: var(--muted); padding: 30p
 .wiki-papers .wp-desc { color: var(--text); font-weight: 600; }
 .wiki-papers a { color: var(--accent); font-size: 13px; white-space: nowrap; }
 @media (max-width: 700px) { .wiki-papers a { white-space: normal; display: block; margin-top: 2px; } }
+
+/* ---------- 주간 소식(news) ---------- */
+.news-finder { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 8px; }
+.news-search { flex: 1 1 240px; min-width: 0; font: inherit; font-size: 15px; padding: 9px 13px; border: 1px solid var(--border-2); border-radius: 10px; background: var(--surface); color: var(--text); }
+.news-search:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.news-count { margin: 0 0 14px; font: 500 12px/1.5 var(--mono); color: var(--muted); }
+.news-list { display: grid; gap: 14px; }
+.news-card { display: flex; flex-direction: column; gap: 9px; padding: 18px 20px 16px; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: var(--radius); background: var(--surface); }
+.news-card[hidden] { display: none; }
+.news-card-date { font: 700 13px/1.4 var(--mono); color: var(--accent); letter-spacing: .02em; }
+.news-card h3 { margin: 0; font-size: 21px; line-height: 1.35; letter-spacing: -.01em; }
+.news-card h3 a { color: var(--text); }
+.news-card h3 a:hover { color: var(--accent); }
+.news-card-sum { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; font-size: 15px; color: var(--text-2); }
+.news-card-sum li::marker { color: var(--accent); font-weight: 700; }
+.news-card details { border-top: 1px solid var(--border); padding-top: 9px; font-size: 13.5px; color: var(--muted); }
+.news-card summary { cursor: pointer; font-weight: 600; }
+.news-card details ul { margin: 8px 0 0; padding-left: 1.2em; display: grid; gap: 2px; line-height: 1.55; }
+.news-card-tags { margin: 0; display: flex; flex-wrap: wrap; gap: 5px; }
+.news-chip { font: inherit; font-size: 11.5px; line-height: 1.5; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--border); background: transparent; color: var(--muted); cursor: pointer; }
+.news-chip:hover { border-color: var(--accent); color: var(--accent); }
+.news-none { color: var(--muted); font-size: 14.5px; }
+.news-issue .news-key { background: var(--accent-soft); border-radius: 16px; padding: 18px 22px; margin: 0 0 2rem; }
+.news-issue .news-key h2 { margin: 0 0 8px; padding: 0; border: 0; font-size: 17px; color: var(--accent); }
+.news-issue .news-key ol { margin: 0; padding-left: 1.3em; display: grid; gap: 7px; font-size: 15.5px; }
+.news-issue .news-items { display: grid; gap: 18px; }
+.news-issue .news-item { display: flex; flex-direction: column; gap: 7px; }
+.news-issue .news-top .news-item { padding: 16px 18px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.news-issue .news-item h3 { margin: 0; font-size: 17.5px; line-height: 1.45; }
+.news-issue .news-item p { margin: 0; }
+.news-issue .news-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 9px; font-size: 13px; color: var(--muted); }
+.news-issue .news-rank { font: 700 13px/1.4 var(--mono); color: var(--accent); }
+.news-issue .news-tag { font-size: 11.5px; font-weight: 700; padding: 1px 8px; border-radius: 999px; white-space: nowrap; background: var(--accent-soft); color: var(--accent); }
+.news-issue .news-tag.wire { background: color-mix(in srgb, var(--amber) 18%, var(--surface)); color: color-mix(in srgb, var(--amber) 70%, var(--text)); }
+.news-issue .news-gloss { font-size: 14px; color: var(--muted); border-left: 2px solid var(--border-2); padding-left: 12px; }
+.news-issue .news-link { font-size: 14px; overflow-wrap: anywhere; }
+.news-issue .news-fig { margin: 0; }
+.news-issue .news-fig img { max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 10px; background: #fff; }
+.news-issue .news-fig figcaption { margin-top: 5px; font-size: 12.5px; color: var(--muted); }
+.news-issue .news-terms { display: grid; grid-template-columns: minmax(7rem, auto) 1fr; gap: 7px 16px; margin: 0; font-size: 14.5px; }
+.news-issue .news-terms dt { font-weight: 700; }
+.news-issue .news-terms dd { margin: 0; color: var(--text-2); }
+.news-issue .news-foot { margin-top: 2rem; padding-top: 14px; border-top: 1px solid var(--border); font-size: 13.5px; color: var(--muted); display: grid; gap: 6px; }
+.news-issue .news-foot p { margin: 0; }
+@media (max-width: 520px) { .news-issue .news-terms { grid-template-columns: 1fr; gap: 1px; } .news-issue .news-terms dd { margin-bottom: 8px; } .news-card h3 { font-size: 18.5px; } }

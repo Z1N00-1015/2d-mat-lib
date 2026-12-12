@@ -1,6 +1,13 @@
 {
   "entries": [
     {
+      "date": "2026-12-12",
+      "page": "주간 소식 모음",
+      "url": "./chapters/news/index.html",
+      "summary": "2D 물질 분야의 새 논문·학회 발표·업계 소식을 매주 정리하는 ‘주간 소식’ 분야를 추가했습니다. 회차별 핵심 요약과 다룬 항목을 주제어로 찾을 수 있습니다.",
+      "added_dois": []
+    },
+    {
       "date": "2026-10-30",
       "page": "이동도 · van der Waals epitaxy 위키",
       "url": "./chapters/wiki/mobility.html",
