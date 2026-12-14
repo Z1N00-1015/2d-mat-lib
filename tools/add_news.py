@@ -3,8 +3,10 @@
 
 사용법:
   python3 tools/add_news.py --date 2026-12-12 --body body.html --meta meta.json
+  python3 tools/add_news.py --date 2026-12-12 --html report.html --meta meta.json
 
 - body.html: 회차 본문 조각(<h2>, <article class="news-item"> 등. 형식은 AGENTS.md의 '주간 소식' 절).
+- report.html(--html): 완성된 보고서 HTML. <!--NEWS-BODY-START--> 와 <!--NEWS-BODY-END--> 사이를 본문 조각으로 쓴다.
 - meta.json: {"summary": ["핵심 1", "핵심 2", "핵심 3"], "items": ["다룬 항목 제목", ...], "tags": ["WSe2", ...]}
 
 하는 일:
@@ -54,13 +56,28 @@ PAGE = """<!doctype html>
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", required=True, help="YYYY-MM-DD")
-    ap.add_argument("--body", required=True, help="본문 조각 HTML 파일")
+    ap.add_argument("--body", help="본문 조각 HTML 파일")
+    ap.add_argument("--html", help="본문 구간 표시(NEWS-BODY-START/END)가 들어 있는 완성된 보고서 HTML 파일")
     ap.add_argument("--meta", required=True, help="요약·항목·태그 JSON 파일")
     args = ap.parse_args()
 
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", args.date):
         sys.exit("날짜는 YYYY-MM-DD 형식이어야 합니다.")
-    body = Path(args.body).read_text(encoding="utf-8").strip()
+    if bool(args.body) == bool(args.html):
+        sys.exit("--body 와 --html 중 하나만 지정합니다.")
+    if args.html:
+        report = Path(args.html).read_text(encoding="utf-8")
+        found = re.search(r"<!--NEWS-BODY-START-->(.*?)<!--NEWS-BODY-END-->", report, re.S)
+        if not found:
+            sys.exit("보고서에 <!--NEWS-BODY-START--> … <!--NEWS-BODY-END--> 구간이 없습니다.")
+        body = found.group(1).strip()
+        other = sorted(set(re.findall(r'class="((?!news-)[^"]*)"', body)))
+        if other:
+            sys.exit("본문 구간에 news- 로 시작하지 않는 클래스가 있습니다: " + ", ".join(other[:8]))
+        if re.search(r"<img[^>]+src=[\"'](?!data:)", body, re.I):
+            sys.exit("본문 구간의 그림은 data: 주소만 쓸 수 있습니다.")
+    else:
+        body = Path(args.body).read_text(encoding="utf-8").strip()
     if re.search(r"<\s*(script|iframe|html|body|head)\b", body, re.I):
         sys.exit("본문 조각에는 script·iframe·html·body·head 태그를 넣지 않습니다.")
     meta = json.loads(Path(args.meta).read_text(encoding="utf-8"))
