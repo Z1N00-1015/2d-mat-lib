@@ -135,6 +135,10 @@
   .pop{top:52px;right:12px;padding:12px 14px;font-size:12.5px;display:grid;gap:9px;min-width:210px;z-index:3}
   .pop label{display:flex;align-items:center;gap:8px;justify-content:space-between}
   .pop label.ck{justify-content:flex-start}
+  .pop .cg{display:grid;gap:7px;border-top:1px solid var(--line);padding-top:9px}
+  .pop .cg>span{font-weight:700;color:var(--ink2)}
+  .pop .cg i{width:14px;height:3px;border-radius:2px;flex:none}
+  .pop .cg small{color:var(--mute);font-size:11.5px;line-height:1.4;max-width:200px}
   .pop select{width:auto;height:28px;font-size:12.5px;padding:0 6px}
   .pop input[type=range]{width:100px}
   .dark .pop select{background:#141a23;color:#eef2f8;border-color:#3a4555}
@@ -243,6 +247,13 @@
           <div class="hud pop" id="rPop" hidden>
             <label>표시 방식 <select id="rMode"><option value="auto">자동</option><option value="atoms">원자</option><option value="moire">모아레 무늬</option></select></label>
             <label class="ck"><input type="checkbox" id="latPts" checked>모아레 격자점 표시</label>
+            <div class="cg" id="cellTog"><span>단위셀 표시</span>
+              <label class="ck"><input type="checkbox" data-cell="p12"><i style="background:var(--m12)"></i>1–2 모아레</label>
+              <label class="ck"><input type="checkbox" data-cell="p23"><i style="background:var(--m23)"></i>2–3 모아레</label>
+              <label class="ck"><input type="checkbox" data-cell="p13"><i style="background:var(--m13)"></i>1–3 모아레</label>
+              <label class="ck"><input type="checkbox" data-cell="mm"><i style="background:var(--mmm)"></i>모아레-of-모아레</label>
+              <small id="mmHint"></small>
+            </div>
           </div>
           <div class="hud note" id="rNote" hidden></div>
           <div class="hud bar" id="rBar"><span></span><div></div></div>
@@ -318,11 +329,11 @@
 <dialog id="about"><div class="dh"><h2>계산 원리와 물질 데이터</h2><button class="sq" data-close data-ic="close" aria-label="닫기"></button></div>
   <div class="db">
     <h3>화면 읽는 법</h3>
-    <p>위에서 내려다본 면내 구조입니다. 1층이 맨 위, 2층이 가운데, 3층이 맨 아래이며, 2층을 0°로 고정하고 1·3층의 각도를 2층 기준(반시계 +)으로 줍니다. 요약 카드를 누르면 실공간 그림에 해당 모아레 단위셀이 켜지거나 꺼집니다.</p>
+    <p>위에서 내려다본 면내 구조입니다. 1층이 맨 위, 2층이 가운데, 3층이 맨 아래이며, 2층을 0°로 고정하고 1·3층의 각도를 2층 기준(반시계 +)으로 줍니다. 요약 카드를 누르거나 실공간 그림의 표시 설정(슬라이더 아이콘)에서 ‘단위셀 표시’를 고르면 해당 모아레 단위셀이 켜지거나 꺼집니다. 모아레-of-모아레 셀은 점선으로 그립니다.</p>
     <p>두 그림 모두 휠(또는 두 손가락)로 확대하고 드래그로 이동하며, 두 번 누르면 시야를 맞춥니다. SAED는 확대하면 브래그 점 주변의 위성점이 분리되어 보이고, 점 위에 마우스를 올리면 지수와 d 간격이 나옵니다.</p>
     <h3>모아레 주기</h3>
     <div class="fm">L = 2 / (√3 · |G<sub>i</sub> − G<sub>j</sub>|)</div>
-    <p>두 층의 가장 가까운 1차 역격자 벡터의 차로 계산합니다. 방향은 60°마다 반복되므로 −30°~30°로 표시합니다. 모아레-of-모아레는 1–2, 2–3 두 모아레 격자의 저차 벡터 차로 구한 맥놀이 주기이고, 그 차가 0이면 두 모아레가 정합입니다.</p>
+    <p>두 층의 가장 가까운 1차 역격자 벡터의 차로 계산합니다. 방향은 60°마다 반복되므로 −30°~30°로 표시합니다. 모아레-of-모아레는 1–2, 2–3 두 모아레 격자의 저차 벡터 차로 구한 맥놀이 주기이고, 그 차가 0이면 두 모아레가 정합입니다. 정합일 때는 맥놀이가 없으므로, 모아레-of-모아레 셀 대신 두 모아레가 함께 반복되는 공통 셀을 보여 줍니다.</p>
     <h3>회절 패턴</h3>
     <p>브래그 점의 세기는 운동학적 구조인자 |F(hk)|²이며, 원자산란인자는 차폐 쿨롱 모형에 Debye–Waller 인자를 곱한 근사입니다. 위성점은 층별 반사의 합 G<sub>i</sub> + G<sub>j</sub> 위치에 세기의 곱으로 그립니다. 점의 위치는 정확하지만 상대 세기는 정성적 참고용입니다.</p>
     <h3>포함하지 않는 것</h3>
@@ -467,7 +478,17 @@ function momCalc(A,B){
   }
   if(!best)return null;
   const gmin=Math.min(A.gm,B.gm);
-  if(best.d<gmin*2e-4)return {same:true,oa:best.oa,ob:best.ob};
+  if(best.d<gmin*2e-4){
+    // 정합: 두 모아레 역격자가 함께 만드는 격자의 가장 짧은 벡터 → 두 모아레가 같이 반복되는 공통 셀
+    let gv=null, gd=Infinity; const tol=gmin*0.02;
+    for(let n1=-4;n1<=4;n1++)for(let n2=-4;n2<=4;n2++){ if(hexn(n1,n2)>4)continue;
+      const px=n1*A.g1[0]+n2*A.g2[0], py=n1*A.g1[1]+n2*A.g2[1];
+      for(let m1=-4;m1<=4;m1++)for(let m2=-4;m2<=4;m2++){ if(hexn(m1,m2)>4)continue;
+        const dx=px-m1*B.g1[0]-m2*B.g2[0], dy=py-m1*B.g1[1]-m2*B.g2[1], d=Math.hypot(dx,dy);
+        if(d>tol&&d<gd-1e-12){gd=d;gv=[dx,dy];}
+      }}
+    return {same:true,oa:best.oa,ob:best.ob,cell:gv?hexFromG(gv):null};
+  }
   const h=hexFromG(best.dv); h.oa=best.oa;h.ob=best.ob;h.weak=best.d>0.5*gmin; return h;
 }
 let MO={};
@@ -558,9 +579,13 @@ function buildSummary(){
     <canvas width="104" height="104"></canvas><div class="tx"><span class="pl"><i style="background:var(--l${i+1})"></i><i style="background:var(--l${j+1})"></i>${nm} 모아레<span class="st"></span></span><strong></strong><small></small></div></button>`).join('')+
     `<button class="sc" data-k="mm" style="--mc:var(--mmm)" title="누르면 모아레-of-모아레 단위셀을 켜거나 끕니다"><div class="tx"><span class="pl">두 모아레 비교<span class="st"></span></span><strong></strong><small></small></div></button>`;
 }
+$('cellTog').addEventListener('change',e=>{const k=e.target.dataset.cell;if(!k)return;S.cells[k]=e.target.checked;renderSummary();redraw();});
 $('sum').addEventListener('click',e=>{const b=e.target.closest('.sc');if(!b)return;const k=b.dataset.k;S.cells[k]=!S.cells[k];renderSummary();redraw();});
 function renderSummary(){
   const G=MO.G, P=pal();
+  $$('[data-cell]',$('cellTog')).forEach(c=>{const k=c.dataset.cell; c.checked=!!S.cells[k];});
+  {const mm=MO.mm, c=cellOf('mm');
+   $('mmHint').textContent=!mm?'이 조건에서는 모아레-of-모아레가 정의되지 않습니다.':mm.same?(c?`두 모아레가 정합이라 맥놀이는 없고, 함께 반복되는 공통 셀(${fmtL(c.L)})을 그립니다.`:''):`맥놀이 주기 ${fmtL(mm.L)} (점선). 셀이 화면보다 크면 축소해서 보세요.`;}
   $$('.sc',$('sum')).forEach(b=>{
     const k=b.dataset.k, on=S.cells[k]; b.setAttribute('aria-pressed',on);
     b.querySelector('.st').textContent=on?'셀 표시 중':'';
@@ -717,7 +742,7 @@ function paintReal(ctx,W,H,s,cx,cy,P,dp,fast){
   // 모아레 단위셀
   const px=p=>[W/2+(p[0]-cx)*s,H/2-(p[1]-cy)*s];
   for(const [key,i,j] of [['p12',0,1],['p23',1,2],['p13',0,2],['mm']]){
-    if(!S.cells[key])continue; const m=MO[key]; if(!m||m.inf||m.same)continue;
+    if(!S.cells[key])continue; const m=cellOf(key); if(!m)continue;
     if(i!==undefined&&!(S.layers[i].visible&&S.layers[j].visible))continue;
     const {M1,M2}=m; if(m.L*s<6*dp)continue;
     const col=css(P.M[key]); ctx.strokeStyle=col;
@@ -738,9 +763,10 @@ function paintReal(ctx,W,H,s,cx,cy,P,dp,fast){
   return note;
 }
 const CELLNAME={p12:'1–2 모아레',p23:'2–3 모아레',p13:'1–3 모아레',mm:'모아레-of-모아레'};
+function cellOf(k){const m=MO[k]; if(!m||m.inf)return null; return m.same?m.cell:m;}
 function legendItems(P,withCells){
   const o=[]; S.layers.forEach((L,i)=>{if(L.visible)o.push({c:css(P.L[i]),t:`${LNAME[i]} ${PM[L.preset].short}${i===1?'':'  '+sgn(L.theta,2)+'°'}`});});
-  if(withCells)for(const k of ['p12','p23','p13','mm']){const m=MO[k];if(S.cells[k]&&m&&!m.inf&&!m.same)o.push({c:css(P.M[k]),t:`${CELLNAME[k]}  ${fmtL(m.L)}`,ln:1});}
+  if(withCells)for(const k of ['p12','p23','p13','mm']){const m=cellOf(k);if(S.cells[k]&&m)o.push({c:css(P.M[k]),t:`${MO[k].same?'정합 공통 셀':CELLNAME[k]}  ${fmtL(m.L)}`,ln:1});}
   return o;
 }
 const legHTML=l=>l.map(x=>`<span><i class="${x.ln?'ln':''}" style="background:${x.c}"></i>${x.t}</span>`).join('');
