@@ -1,6 +1,11 @@
 # 작업 인계 기록
 
 
+
+## 2026-12-18 · claude (2)
+- 변경: 사용자 요청으로 시뮬레이터를 사이트 안에 끼워 넣지 않고 독립 화면으로 분리. `chapters/tools/moire-simulator.html`의 iframe을 없애고 설명 + ‘시뮬레이터 열기’ 단추(같은 탭)로 바꿈. `assets/apps/moire-simulator.html`의 두 단 기준을 원본 900px로 되돌리고, ‘← Beyond Silicon’ 돌아가기 링크는 항상 표시. 휴대폰 폭 헤더 줄바꿈(560px 이하)과 사이트 테마 연동은 유지. 모아레 장 4.3.3 안내는 시뮬레이터를 바로 열도록 변경.
+- 확인: 로컬 서버에서 라이트·다크·390px로 단추 → 시뮬레이터 → 돌아가기 확인, 오류 없음.
+- 남은 일: 없음.
 ## 2026-12-18 · claude
 - 변경: 사용자가 준 ‘삼중층 모아레 시뮬레이터’(단독 HTML, 외부 의존성 없음)를 `assets/apps/moire-simulator.html`로 추가하고, 도구 분야에 새 장 `chapters/tools/moire-simulator.html`(5.5 · LAB 5-1, 설명·화면 읽는 법·모델 한계·정리 + 시뮬레이터 iframe)을 만들어 `FIELDS`의 tools에 등록. 모아레 장 4.3.3에 안내 링크, `data/changelog.json`에 항목 추가. 시뮬레이터 원본에서 바꾼 것만: 사이트 테마(`beyondsi:theme`)로 시작·사이트 전환을 따라감(storage 이벤트), Pretendard 링크, 혼자 열 때만 ‘← Beyond Silicon’ 링크, 두 단 기준 900→720px(사이트 본문 폭에서도 설정과 그림이 나란히), 560px 이하 헤더 줄바꿈, 출처 문구 ‘사용자가 제공한 참고 자료’→‘참고 논문’. iframe 스타일은 공용 `book.css` 대신 페이지 안 `<style>`(lab-paper-library의 book.css 동기화 대상 아님).
 - 확인: 로컬 서버에서 데스크톱(라이트·다크)·390px 화면, 사이드바 항목, 테마 연동, 단독 실행과 돌아가기 링크, 모아레 장 링크 확인. 콘솔 오류 없음(이 환경에서 막힌 Pretendard CDN 제외).

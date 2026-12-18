@@ -46,10 +46,9 @@
   .app{display:grid;grid-template-columns:300px minmax(0,1fr);align-items:start}
   aside{position:sticky;top:60px;height:calc(100vh - 60px);overflow:auto;background:var(--surf);border-right:1px solid var(--line);padding:18px 18px 14px;display:flex;flex-direction:column}
   .work{padding:20px 24px 40px;min-width:0;display:flex;flex-direction:column;gap:18px}
-  /* 사이트 본문 폭(약 880px)에 끼워 넣어도 층 설정과 그림이 나란히 보이도록 두 단 기준을 720px로 둔다 */
-  @media(max-width:1000px){.app{grid-template-columns:260px minmax(0,1fr)}aside{padding:14px 14px 12px}.work{padding:16px 16px 32px}#pname{display:none}}
-  @media(max-width:720px){.app{grid-template-columns:1fr}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}}
-  @media(max-width:560px){header{height:auto;flex-wrap:wrap;padding:10px 14px;gap:6px 10px}header h1{font-size:15.5px}.hact{margin-left:0;width:100%;flex-wrap:wrap}aside{top:0}}
+  @media(max-width:900px){.app{grid-template-columns:1fr}aside{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}#pname{display:none}}
+  /* 휴대폰 폭에서 위쪽 단추가 화면 밖으로 밀리지 않게 다음 줄로 내린다 */
+  @media(max-width:560px){header{height:auto;flex-wrap:wrap;padding:10px 14px;gap:6px 10px}header h1{font-size:15.5px}.hact{margin-left:0;width:100%;flex-wrap:wrap}}
   .eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--mute);text-transform:uppercase}
 
   /* 층 카드 */
@@ -213,7 +212,7 @@
 </head>
 <body>
 <header>
-  <a id="home" href="../../chapters/tools/moire-simulator.html" hidden style="font-size:13px;font-weight:600;color:var(--ink2);text-decoration:none;white-space:nowrap">← Beyond Silicon</a>
+  <a id="home" href="../../chapters/tools/moire-simulator.html" style="font-size:13px;font-weight:600;color:var(--ink2);text-decoration:none;white-space:nowrap">← Beyond Silicon</a>
   <h1>삼중층 모아레 시뮬레이터</h1>
   <span id="pname"></span>
   <div class="hact">
@@ -1030,7 +1029,6 @@ buildCards();buildSummary();computeMoire();buildGallery();
 $('sInfo').textContent='점 위에 마우스를 올리면 지수와 d 간격 표시';
 let th0=null;try{th0=JSON.parse(localStorage.getItem('beyondsi:theme')||'null');}catch(e){}
 if(th0!=='light'&&th0!=='dark')th0=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
-if(window.top===window)$('home').hidden=false;   // 혼자 열었을 때만 사이트로 돌아가는 링크
 S.theme=th0;document.documentElement.dataset.theme=th0;$('bTheme').innerHTML=ic(th0==='dark'?'sun':'moon');
 applyEx(10);
 </script>
