@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>삼중층 모아레 시뮬레이터 · 도구 · Beyond Silicon</title>
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="../../assets/css/book.css?v=20261212-news">
+<style>
+  /* 시뮬레이터는 독립 페이지(assets/apps/moire-simulator.html)라 화면 안에 창으로 끼워 넣는다 */
+  .sim-embed { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface); }
+  .sim-embed iframe { display: block; width: 100%; height: min(1180px, 88vh); min-height: 640px; border: 0; }
+  .lab-body:has(.sim-embed) { padding: 12px; }
+</style>
+<script type="importmap">{ "imports": { "three": "../../assets/vendor/three.module.min.js", "three/addons/OrbitControls.js": "../../assets/vendor/OrbitControls.js" } }</script>
+<script type="module" src="../../assets/js/book-runtime.js?v=20261212-news"></script>
+</head>
+<body data-root="../../" data-field="tools" data-chapter="moire-simulator">
+<main class="main">
+<article class="article">
+  <header class="chapter-head">
+    <div class="eyebrow">TOOLS · TRILAYER MOIRÉ SIMULATOR</div>
+    <h1>삼중층 모아레 시뮬레이터</h1>
+    <p class="lede">세 층의 2D 물질을 서로 다른 각도로 쌓았을 때 생기는 모아레 무늬와 전자 회절 패턴을 함께 계산합니다. 층마다 물질과 비틀림 각을 바꾸며 실공간 원자구조와 SAED 패턴이 어떻게 달라지는지 확인해 보세요.</p>
+    <div class="meta"></div>
+  </header>
+
+  <h2><span class="sec">5.5.1</span>무엇을 계산하나</h2>
+  <p>두 층을 비틀어 쌓으면 장주기 무늬인 <strong>모아레(moiré)</strong>가 생깁니다(<a href="../materials/moire.html">4.3 모아레와 이종구조</a>). 층이 셋이면 1–2층, 2–3층, 1–3층 사이에 각각 모아레가 생기고, 이 모아레들이 다시 겹쳐 더 긴 주기의 <strong>모아레의 모아레(moiré of moiré)</strong>를 만듭니다. 이 시뮬레이터는 가운데 2층을 0°로 두고, 1층(맨 위)과 3층(맨 아래)의 각도를 2층 기준으로 주어 세 가지를 계산합니다.</p>
+  <div class="cards">
+    <div class="card"><div class="ico">◇</div><h5>실공간 원자구조</h5><p>위에서 내려다본 세 층의 원자 배열과 모아레 단위 셀입니다. 확대하면 원자, 축소하면 모아레 무늬로 바꿔 보여 줍니다.</p></div>
+    <div class="card"><div class="ico">✳</div><h5>SAED 패턴</h5><p>제한시야 전자회절(selected-area electron diffraction, SAED)에서 보일 브래그 점과, 두 층 반사의 합 위치에 생기는 이중·삼중회절 위성점입니다.</p></div>
+    <div class="card"><div class="ico">▦</div><h5>정합 각도·공통 초격자</h5><p>1–2 모아레와 2–3 모아레가 정확히 맞물리는 각도 쌍, 그리고 세 층 원자 격자가 함께 이루는 공통 초격자를 찾아 표로 보여 줍니다.</p></div>
+  </div>
+  <p>모아레 주기는 두 층에서 가장 가까운 1차 역격자 벡터의 차 |G<sub>i</sub> − G<sub>j</sub>|로 구합니다.</p>
+  <div class="eq">L = 2 / (√3 · |G<sub>i</sub> − G<sub>j</sub>|)<span class="where">같은 물질(격자상수 a)을 θ만큼 비튼 경우 L = a / (2 sin(θ/2))와 같습니다.</span></div>
+
+  <section class="lab" id="lab-moire-sim">
+    <div class="lab-head"><span class="badge">LAB 5-1</span><h4>삼중층 모아레와 SAED</h4><span class="sub">층별 물질·각도를 바꿔 모아레 주기와 회절점 비교</span></div>
+    <div class="lab-body">
+      <div class="sim-embed">
+        <iframe src="../../assets/apps/moire-simulator.html" title="삼중층 모아레 시뮬레이터" loading="lazy"></iframe>
+      </div>
+      <p class="hint">왼쪽 층 카드에서 물질과 각도를 고르고, <b>예시 불러오기</b>로 대표 조합을 바로 볼 수 있습니다. 그림은 휠(또는 두 손가락)로 확대하고 드래그로 옮깁니다. 화면이 좁으면 <a href="../../assets/apps/moire-simulator.html" target="_blank" rel="noopener">새 창에서 크게 열기 ↗</a>를 쓰세요.</p>
+    </div>
+  </section>
+
+  <h2><span class="sec">5.5.2</span>화면 읽는 법</h2>
+  <ul>
+    <li><strong>요약 카드</strong>: 1–2, 2–3, 1–3 모아레와 모아레의 모아레의 주기·방향입니다. 카드를 누르면 실공간 그림에서 해당 모아레 단위 셀이 켜지거나 꺼집니다.</li>
+    <li><strong>SAED</strong>: 점 위에 마우스를 올리면 밀러 지수와 d 간격이 나옵니다. 확대하면 브래그 점 주변의 위성점이 따로 보입니다. 표시 설정에서 위성점 차수와 세기, 밝기(감마)를 바꿀 수 있습니다.</li>
+    <li><strong>정합 각도 탭</strong>: 지금 고른 세 물질에서 두 모아레의 격자가 정확히 맞물리는 각도 쌍입니다. 행을 누르면 그 각도로 바뀝니다.</li>
+    <li><strong>격자상수</strong>: 층 카드의 세부 설정에서 직접 고칠 수 있습니다. 시료·온도·두께에 따라 값이 달라지므로, 측정한 시료의 값으로 바꿔 비교하세요.</li>
+  </ul>
+
+  <h2><span class="sec">5.5.3</span>모델의 한계</h2>
+  <p>이 시뮬레이터는 <strong>교육용 단순화 모델</strong>입니다. 각 층을 이상적인 단층 격자로 두고 겹치기만 하므로 다음 효과는 계산하지 않습니다.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>포함하지 않는 효과</th><th>실제 시료에서 생기는 일</th></tr></thead>
+    <tbody>
+      <tr><td>격자 이완(atomic reconstruction)</td><td>작은 각도에서 에너지가 낮은 적층 영역이 넓어지고 경계가 좁아집니다(<a href="../materials/moire.html#lab-reconstruction">LAB 4-2</a>).</td></tr>
+      <tr><td>층간 평행 이동</td><td>층 사이의 미끄러짐이 모아레 무늬의 위치와 국소 적층을 바꿉니다.</td></tr>
+      <tr><td>동역학적 회절</td><td>시료 두께와 가속전압에 따라 회절점의 상대 세기가 달라집니다. 여기서는 운동학적 근사만 씁니다.</td></tr>
+      <tr><td>전하밀도파 초격자</td><td>NbSe₂·TaS₂ 등에서 생기는 추가 초격자 점은 그리지 않습니다.</td></tr>
+    </tbody>
+  </table></div>
+  <p>그래서 회절점의 <strong>위치</strong>는 격자상수와 각도로부터 정확히 계산되지만, 점의 <strong>상대 세기</strong>는 정성적인 참고용입니다. 실제 SAED·국소 FFT와 비교할 때는 위치(간격과 방향)를 중심으로 보세요(<a href="../crystallography/diffraction.html">2장 회절</a>, <a href="../crystallography/tem.html">TEM</a>).</p>
+
+  <div class="summary">
+    <h4>정리</h4>
+    <ul>
+      <li>세 층을 쌓으면 층 쌍마다 모아레가 생기고, 그 모아레들이 다시 겹쳐 더 긴 주기의 모아레의 모아레를 만듭니다.</li>
+      <li>모아레 주기는 두 층의 역격자 벡터 차로 정해지며, 같은 물질에서는 L = a / (2 sin(θ/2))입니다.</li>
+      <li>SAED의 위성점은 두 층 반사의 합 위치에 생기므로, 위치를 비교하면 적층각과 격자 불일치를 읽을 수 있습니다.</li>
+      <li>격자 이완·동역학적 회절은 빠져 있으므로 세기보다 위치 비교에 쓰는 교육용 모델입니다.</li>
+    </ul>
+  </div>
+</article>
+</main>
+</body>
+</html>

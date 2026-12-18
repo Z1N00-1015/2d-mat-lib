@@ -77,6 +77,8 @@ export const FIELDS = [
         desc: '페이지별 최근 수정 내용과 새로 연결된 DOI를 확인합니다.', labs: [] },
       { id: 'benchmarks', n: '04', title: '소자·합성 벤치마크', group: '참고 도구',
         desc: '문헌에 보고된 2D 소재 소자 성능과 합성 조건을 출처와 함께 비교합니다.', labs: [] },
+      { id: 'moire-simulator', n: '05', title: '삼중층 모아레 시뮬레이터', group: '시뮬레이터',
+        desc: '세 층의 물질과 비틀림 각을 바꾸며 모아레 주기·실공간 구조·SAED 패턴을 계산합니다.', labs: ['삼중층 모아레와 SAED'] },
     ],
     links: [{ title: '논문 분석실 · 로그인', url: PAPER_LIBRARY_URL }],
   },
