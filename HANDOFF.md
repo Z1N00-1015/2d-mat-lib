@@ -4,7 +4,7 @@
 ## 2026-12-18 · claude
 - 변경: 사용자가 준 ‘삼중층 모아레 시뮬레이터’(단독 HTML, 외부 의존성 없음)를 `assets/apps/moire-simulator.html`로 추가하고, 도구 분야에 새 장 `chapters/tools/moire-simulator.html`(5.5 · LAB 5-1, 설명·화면 읽는 법·모델 한계·정리 + 시뮬레이터 iframe)을 만들어 `FIELDS`의 tools에 등록. 모아레 장 4.3.3에 안내 링크, `data/changelog.json`에 항목 추가. 시뮬레이터 원본에서 바꾼 것만: 사이트 테마(`beyondsi:theme`)로 시작·사이트 전환을 따라감(storage 이벤트), Pretendard 링크, 혼자 열 때만 ‘← Beyond Silicon’ 링크, 두 단 기준 900→720px(사이트 본문 폭에서도 설정과 그림이 나란히), 560px 이하 헤더 줄바꿈, 출처 문구 ‘사용자가 제공한 참고 자료’→‘참고 논문’. iframe 스타일은 공용 `book.css` 대신 페이지 안 `<style>`(lab-paper-library의 book.css 동기화 대상 아님).
 - 확인: 로컬 서버에서 데스크톱(라이트·다크)·390px 화면, 사이드바 항목, 테마 연동, 단독 실행과 돌아가기 링크, 모아레 장 링크 확인. 콘솔 오류 없음(이 환경에서 막힌 Pretendard CDN 제외).
-- 남은 일/주의: 시뮬레이터가 SnS₂·WSe₂ 격자상수 출처로 쓰는 `doi:10.1002/advs.76199`(Adv. Sci. 2026)는 이 환경에서 Crossref 접속이 막혀 확인하지 못함 — 사용자 확인 필요.
+- 남은 일/주의: 시뮬레이터의 SnS₂·WSe₂ 격자상수 출처 `doi:10.1002/advs.76199`는 Crossref로 확인함(Lee, Kim, Lee, “Growth-Pathway-Controlled van der Waals Epitaxy of Phase-Selective Tin Sulfides”, Adv. Sci. 2026). 그 밖에 남은 일 없음.
 ## 2026-12-14 · claude
 - 변경: `tools/add_news.py`에 `--html` 추가(보고서 HTML의 `NEWS-BODY-START/END` 구간을 본문으로 사용). 주간 소식은 ‘보고서 작업’과 별도의 ‘사이트 올리기’ 예약 작업이 올리는 구조로 바꿈. `AGENTS.md`에 반영.
 - 확인: 12월 12일 회차 본문을 구간 표시로 감싼 시험 파일로 `--html` 동작 확인(결과는 커밋하지 않음).
