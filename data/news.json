@@ -1,6 +1,50 @@
 {
   "issues": [
     {
+      "date": "2026-12-18",
+      "title": "2차원물질 주간 소식 2026-12-18",
+      "url": "chapters/news/2026-12-18.html",
+      "summary": [
+        "2D 반도체의 가장자리에서만 핵생성이 일어나는 성질을 이용해 ALD로 TiS2 엣지 접촉을 자기정렬로 형성했고, 적층된 MoS2 나노시트 세 장을 TiN 하나로 잇는 구조까지 시연됐습니다.",
+        "WSe2 p형 소자의 유전막 계면을 Sb2O3 분자결정 완충층으로 풀어, 상부 게이트 정공 이동도 133 cm²/V·s와 문턱전압이하 기울기 72 mV/dec를 웨이퍼 규모에서 얻었습니다.",
+        "비틀지 않고 합금 조성만으로 모아레 강유전을 만드는 방법과 2D 전사를 로봇으로 자동화해 처리량을 약 10배 높인 플랫폼이 나왔고, IEDM 2026은 12월 16일 폐막했습니다."
+      ],
+      "items": [
+        "Scalable edge contacts for two-dimensional semiconductors using atomic layer deposition (Nature Electronics)",
+        "Wafer-Scale p-Type WSe2 Transistors With Nearly Ideal Semiconductor–Dielectric Interface (Advanced Materials)",
+        "Alloy-engineered 2D untwisted moiré ferroelectrics (Nature Communications)",
+        "An automated robotic platform for wafer-scale two-dimensional material integration (Nature Electronics)",
+        "Rapid, promoter-free, templated growth of deterministic p-MoS2 arrays via an edge-attack mechanism under low-thermal budgets (RSC Advances)",
+        "Electron-Phonon Coupling across the TMD/hBN van der Waals Interface (Physical Review X)",
+        "Near-field imaging of hyperbolic whispering-gallery modes in boron nitride nanocavities (Nature Nanotechnology)",
+        "Tuning of electro-thermal coupling in Graphene Field Effect Transistors by 2D layers integration (npj 2D Materials and Applications)",
+        "Large-Area Interlayer Domain Formation in 3R-MoS2 by Gold-Assisted Exfoliation: Towards Scalable Moiré Engineering (arXiv)",
+        "웨이퍼 후면을 회로층으로: 전면 Si FinFET과 후면 2D 트랜지스터를 합친 양면 CMOS (IEDM 2026)",
+        "2D 채널 게이트 스택 발표의 세부 수치: 중간층 없는 HfO2, 결함 치유 HfO2, AlN 중간층 (IEDM 2026)",
+        "BEOL 온도를 견디는 2D 접촉 금속과, 저널 해설로 이어진 MoS2 채널 강유전 NAND (IEDM 2026)"
+      ],
+      "tags": [
+        "WSe2",
+        "MoS2",
+        "3R-MoS2",
+        "hBN",
+        "그래핀",
+        "접촉 저항",
+        "엣지 접촉",
+        "ALD",
+        "Sb2O3",
+        "게이트 스택",
+        "모아레",
+        "강유전",
+        "전사",
+        "저온 성장",
+        "포논 폴라리톤",
+        "전자-포논 결합",
+        "후면 집적",
+        "IEDM"
+      ]
+    },
+    {
       "date": "2026-12-12",
       "title": "2차원물질 주간 소식 2026-12-12",
       "url": "chapters/news/2026-12-12.html",
