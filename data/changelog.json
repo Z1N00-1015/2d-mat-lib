@@ -1,6 +1,13 @@
 {
   "entries": [
     {
+      "date": "2026-12-19",
+      "page": "삼중층 모아레 시뮬레이터",
+      "url": "./chapters/tools/moire-simulator.html",
+      "summary": "시뮬레이터에 ‘각도 지도’ 탭을 추가했습니다. 가운데 층 기준 1층·3층 비틀림 각(±30°)에 따른 모아레의 모아레 주기를 색으로 보여 주고, 등장선·등방선과 1:1 정합점, 지금 설정한 각도를 함께 표시합니다.",
+      "added_dois": []
+    },
+    {
       "date": "2026-12-18",
       "page": "삼중층 모아레 시뮬레이터",
       "url": "./chapters/tools/moire-simulator.html",
