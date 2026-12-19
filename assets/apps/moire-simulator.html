@@ -349,7 +349,6 @@
         </div>
         <div class="amap">
           <div class="acur" id="acur" aria-live="polite"></div>
-          <p class="lead" id="a30" hidden style="margin:-4px 0 10px;font-size:12px;color:var(--mute)">0°~60° 구간에서는 30° 줄에서 가장 짧은 모아레 벡터가 다른 것으로 바뀌므로, 이 모델의 1차 모아레 방향과 주기가 그 줄에서 꺾이고 등방선이 끊겨 보입니다.</p>
           <div class="acv"><canvas id="amap" aria-label="각도 지도. 누르거나 끌면 그 각도로 바뀝니다."></canvas><div class="atip" id="atip" hidden></div></div>
           <div class="acb"><span>L<sub>sup</sub> (nm)</span><div class="bar"></div><div class="tk"><span>1</span><span>10</span><span>100</span><span>≥ 1000</span></div></div>
           <div class="aleg">
@@ -358,7 +357,7 @@
             <span><svg viewBox="0 0 12 12" style="width:13px;height:13px"><path d="M6 .8 7.5 4.3l3.8.3-2.9 2.5.9 3.7L6 8.8 2.7 10.8l.9-3.7L.7 4.6l3.8-.3Z" fill="#60a5fa" stroke="#1e3a8a" stroke-width=".7"/></svg>1:1 정합</span>
             <span><svg viewBox="0 0 12 12" style="width:12px;height:12px"><circle cx="6" cy="6" r="4" fill="#fff" stroke="#e11d48" stroke-width="2.2"/></svg>현재 설정(왼쪽 층 설정의 각도)</span>
           </div>
-          <p class="lead" style="margin:10px 0 0;font-size:12px;color:var(--mute)">교육용 단순화 모델입니다. 각 층을 이상적인 격자로 두고 1차 역격자 벡터만 비교하며, 격자 이완과 고차 맥놀이는 넣지 않았습니다. 지금 고른 물질의 격자상수(변형 포함)로 계산합니다.</p>
+          <p class="lead" style="margin:10px 0 0;font-size:12px;color:var(--mute)">교육용 단순화 모델입니다. 각 층을 이상적인 격자로 두고 1차 역격자 벡터만 비교하며(층 쌍마다 가장 짧은 모아레와 두 번째 모아레를 함께 써서 30° 부근에서도 이어지게 계산), 격자 이완과 고차 맥놀이는 넣지 않았습니다. 지금 고른 물질의 격자상수(변형 포함)로 계산합니다.</p>
         </div>
       </div>
     </div>
@@ -717,6 +716,24 @@ function lsupColor(Lnm){   // 1 nm 연노랑 → 10 주황·빨강 → 100 보�
 }
 const AM={key:'',N:0,img:null,L12:null,L23:null,P12:null,P23:null,R:30,lines:[],stars:[]};
 function amapKey(){const G=S.layers.map(geom);return G.map(g=>g.a.toFixed(5)).join('|')+'|'+$('aR').value+'|'+$('aC').value;}
+// 층 쌍의 1차 모아레 벡터 중 가장 짧은 것과 두 번째로 짧은 것(두 갈래).
+// 비틀림 30°에서 두 갈래의 길이가 같아지며 서로 자리를 바꾸므로, 둘 다 쓰면 지도가 30°에서 끊기지 않는다.
+function moireBranches(Gi,Gj){
+  const c=[]; for(let k=0;k<6;k++){const q=rot(Gj.B1,k*Math.PI/3); c.push([Gi.B1[0]-q[0],Gi.B1[1]-q[1]]);}
+  c.sort((u,v)=>hyp(u)-hyp(v)); return hyp(c[0])<1e-9?null:[c[0],c[1]];
+}
+const R6C=[0,1,2,3,4,5].map(k=>[Math.cos(k*Math.PI/3),Math.sin(k*Math.PI/3)]);
+// 모아레의 모아레: 두 층 쌍의 모아레 벡터 차이가 가장 작은 조합(가장 긴 맥놀이). ψ는 그 두 벡터 사이 각.
+// 서로 다른 짝이 똑같은 맥놀이 벡터를 줄 때가 있어, 비기면 앞쪽(가장 짧은 갈래) 짝을 남긴다.
+function lsupPair(B1,B3){
+  if(!B1||!B3)return {L:Infinity,psi:NaN};
+  let d=Infinity,psi=NaN;
+  for(const q1 of B1)for(const q3 of B3)for(const [c,s] of R6C){
+    const rx=c*q3[0]-s*q3[1], ry=s*q3[0]+c*q3[1], e=Math.hypot(q1[0]-rx,q1[1]-ry);
+    if(d===Infinity||e<d-1e-9*(1+d)){d=e; psi=Math.atan2(q1[0]*ry-q1[1]*rx,q1[0]*rx+q1[1]*ry);}   // 같은 맥놀이면 더 짧은(센) 모아레 짝을 우선
+  }
+  return {L:d<1e-12?Infinity:2/(SQ3*d)/10,psi};
+}
 function amapCompute(){
   const R=+$('aR').value, C=+$('aC').value, N=360, G=S.layers.map(geom), base=S.layers;
   const at=(i,th)=>geom({...base[i],theta:th}), mid=geom({...base[1],theta:0});   // 가운데 층 기준 상대 각도
@@ -724,31 +741,27 @@ function amapCompute(){
   const Q12=[],Q23=[],L12=new Float64Array(N),L23=new Float64Array(N),P12=new Float64Array(N),P23=new Float64Array(N);
   for(let k=0;k<N;k++){
     const a=pairMoire(at(0,ang(k)),mid), b=pairMoire(mid,at(2,ang(k)));
-    Q12.push(a.inf?null:a.g1); Q23.push(b.inf?null:b.g1);
+    Q12.push(moireBranches(at(0,ang(k)),mid)); Q23.push(moireBranches(mid,at(2,ang(k))));
     L12[k]=a.inf?Infinity:a.L/10; L23[k]=b.inf?Infinity:b.L/10; P12[k]=a.inf?NaN:a.phi; P23[k]=b.inf?NaN:b.phi;
   }
   const img=new ImageData(N,N), Ls=new Float64Array(N*N), fL=new Float64Array(N*N), fP=new Float64Array(N*N);
-  const R6=[0,1,2,3,4,5].map(k=>[Math.cos(k*Math.PI/3),Math.sin(k*Math.PI/3)]);
   for(let j=0;j<N;j++){const q3=Q23[j];
-    for(let i=0;i<N;i++){const q1=Q12[i], o=j*N+i; let L;
-      if(!q1||!q3)L=Infinity; else{let d=Infinity;
-        for(const [c,s] of R6){const x=q1[0]-(c*q3[0]-s*q3[1]), y=q1[1]-(s*q3[0]+c*q3[1]); d=Math.min(d,Math.hypot(x,y));}
-        L=d<1e-12?Infinity:2/(SQ3*d)/10;}
+    for(let i=0;i<N;i++){const o=j*N+i, r=lsupPair(Q12[i],q3), L=r.L;
       Ls[o]=L; const col=lsupColor(L), p=((N-1-j)*N+i)*4; img.data[p]=col[0];img.data[p+1]=col[1];img.data[p+2]=col[2];img.data[p+3]=255;
       fL[o]=(isFinite(L12[i])&&isFinite(L23[j]))?L12[i]-L23[j]:NaN;
-      const dp=(P12[i]-P23[j])*D2R; fP[o]=Math.cos(6*dp)>0?Math.sin(6*dp):NaN;   // 방향은 60°마다 같음
+      fP[o]=Math.cos(6*r.psi)>0?Math.sin(6*r.psi):NaN;   // 등방선: 맥놀이를 만드는 두 모아레 벡터가 나란한 곳
     }}
   // 1:1 정합: 모든 각도에서 찾은 뒤 지금 구간으로 접고(60° 대칭) 겹치는 것은 하나만
   const stars=[], seenS=new Set(); for(const r of matchSolve(G[0].a,G[1].a,G[2].a,1,180)){ if(r.nn!==1||r.nm!==1)continue;
     for(const sg of [1,-1]){ const a=wrapC(sg*r.t1,C), b=wrapC(sg*r.t3,C), k=a.toFixed(3)+'|'+b.toFixed(3);
       if(Math.abs(a-C)>R+1e-9||Math.abs(b-C)>R+1e-9||seenS.has(k))continue; seenS.add(k); stars.push([a,b]); } }
-  Object.assign(AM,{key:amapKey(),N,R,C,img,Ls,L12,L23,P12,P23,stars,lines:[{f:fL,dash:[6,4],w:1.5},{f:fP,dash:[0.1,4.2],w:2}].map(o=>({...o,paths:contour(o.f,N)}))});
+  Object.assign(AM,{key:amapKey(),N,R,C,img,Ls,L12,L23,P12,P23,stars,lines:[{f:fL,dash:[6,4],w:1.5},{f:fP,dash:[0.1,4.2],w:2,lim:0.3}].map(o=>({...o,paths:contour(o.f,N,o.lim).filter(l=>!o.lim||l.length>12)}))});
 }
 // 0 등고선(marching squares) → 이어진 선들. 점선 무늬가 끊기지 않도록 조각을 이어 붙인다.
-function contour(f,N){
+function contour(f,N,lim){   // lim: 이 값보다 큰 값이 낀 칸은 건너뜀(값이 튀는 곳의 가짜 0점 제거)
   const segs=[], pt=(i0,j0,i1,j1)=>{const a=f[j0*N+i0],b=f[j1*N+i1],t=a/(a-b);return [i0+(i1-i0)*t,j0+(j1-j0)*t];};
   for(let j=0;j<N-1;j++)for(let i=0;i<N-1;i++){
-    const v=[f[j*N+i],f[j*N+i+1],f[(j+1)*N+i+1],f[(j+1)*N+i]]; if(v.some(x=>!isFinite(x)))continue;
+    const v=[f[j*N+i],f[j*N+i+1],f[(j+1)*N+i+1],f[(j+1)*N+i]]; if(v.some(x=>!isFinite(x)||(lim&&Math.abs(x)>lim)))continue;
     const E=[]; const ed=[[i,j,i+1,j,'h'+i+','+j],[i+1,j,i+1,j+1,'v'+(i+1)+','+j],[i,j+1,i+1,j+1,'h'+i+','+(j+1)],[i,j,i,j+1,'v'+i+','+j]];
     for(let k=0;k<4;k++){const a=v[k],b=v[(k+1)%4]; if((a<0)!==(b<0)){const e=ed[k]; if(Math.abs(a-b)>0)E.push({id:e[4],p:pt(e[0],e[1],e[2],e[3])});}}
     if(E.length===2)segs.push([E[0],E[1]]); else if(E.length===4){segs.push([E[0],E[1]]);segs.push([E[2],E[3]]);}
@@ -768,8 +781,7 @@ const wrapC=(x,c)=>c+wrap60(x-c);   // c−30° ~ c+30° 구간으로 접기
 function amapCur(){
   const C=+$('aC').value, r1=S.layers[0].theta-S.layers[1].theta, r3=S.layers[2].theta-S.layers[1].theta, w1=wrapC(r1,C), w3=wrapC(r3,C);
   const mid=geom({...S.layers[1],theta:0}), a=pairMoire(geom({...S.layers[0],theta:w1}),mid), b=pairMoire(mid,geom({...S.layers[2],theta:w3}));
-  let Ls=Infinity; if(!a.inf&&!b.inf){let d=Infinity; for(let k=0;k<6;k++){const c=Math.cos(k*Math.PI/3),sn=Math.sin(k*Math.PI/3),q=b.g1;
-    d=Math.min(d,Math.hypot(a.g1[0]-(c*q[0]-sn*q[1]),a.g1[1]-(sn*q[0]+c*q[1])));} Ls=d<1e-12?Infinity:2/(SQ3*d)/10;}
+  const Ls=lsupPair(moireBranches(geom({...S.layers[0],theta:w1}),mid),moireBranches(mid,geom({...S.layers[2],theta:w3}))).L;
   return {r1,r3,w1,w3,L12:a.inf?Infinity:a.L/10,L23:b.inf?Infinity:b.L/10,Ls,folded:Math.abs(w1-r1)>1e-9||Math.abs(w3-r3)>1e-9};
 }
 const fmtNm=v=>isFinite(v)?(v>=1000?'≥ 1000':v.toFixed(v>=100?0:v>=10?1:2))+' nm':'∞';
@@ -808,7 +820,7 @@ function amapDraw(){
     ctx.restore(); }
   ctx.setLineDash([]);
   if($('aSt').checked)for(const [a,b] of AM.stars){ star(ctx,XA(a),YA(b),8.5*d); }
-  const cur=amapCur(); amapReadout(cur,R,C); $('a30').hidden=!(C===30&&R===30);
+  const cur=amapCur(); amapReadout(cur,R,C);
   { const cx=Math.max(C-R,Math.min(C+R,cur.w1)), cy=Math.max(C-R,Math.min(C+R,cur.w3)), x=XA(cx), y=YA(cy), inside=cx===cur.w1&&cy===cur.w3;
     const xa=xhAlpha(cur);
     if(xa>0){ ctx.save(); ctx.globalAlpha=xa; ctx.beginPath(); ctx.rect(m.l,m.t,pw,ph); ctx.clip(); ctx.setLineDash([3*d,3*d]);
