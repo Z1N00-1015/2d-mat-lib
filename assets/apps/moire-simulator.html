@@ -189,6 +189,7 @@
   .amap{max-width:640px}
   .acv{position:relative;width:100%;aspect-ratio:1/1;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surf);box-shadow:var(--shadow)}
   .acv canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:none}
+  .acv canvas.drag{cursor:grabbing}
   .atip{position:absolute;pointer-events:none;background:rgba(14,18,26,.95);color:#fff;font-size:12px;padding:8px 10px;border-radius:8px;line-height:1.55;border:1px solid #3a4352;white-space:nowrap;z-index:2}
   .acb{margin-top:12px;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;font-size:12px;color:var(--ink2)}
   .acb .bar{height:12px;border:1px solid var(--line2);border-radius:3px;background:linear-gradient(90deg,#fcfdbf,#fec287,#fb8761,#e55064,#b5367a,#812581,#4f127b,#1c1044,#000004)}
@@ -339,15 +340,17 @@
         <div class="rows" id="cr"></div>
       </div>
       <div class="tp" id="tp-a" style="padding-top:16px">
-        <p class="lead">가로축은 1층, 세로축은 3층의 비틀림 각을 가운데 층(2층)을 기준으로 잰 값입니다. 왼쪽에서 고른 물질과 각도가 바뀌면 지도와 ‘현재 설정’ 표시가 함께 바뀝니다. 색은 1–2 모아레와 2–3 모아레가 겹쳐 생기는 모아레의 모아레 주기 L<sub>sup</sub>(1차)입니다. 등장선(λ₁ = λ₂)과 등방선(ψ = 0)이 만나는 곳이 1:1 정합입니다. 지도를 누르면 그 각도로 바뀝니다.</p>
+        <p class="lead">가로축은 1층, 세로축은 3층의 비틀림 각을 가운데 층(2층)을 기준으로 잰 값입니다. 왼쪽에서 고른 물질과 각도가 바뀌면 지도와 ‘현재 설정’ 표시가 함께 바뀝니다. 색은 1–2 모아레와 2–3 모아레가 겹쳐 생기는 모아레의 모아레 주기 L<sub>sup</sub>(1차)입니다. 등장선(λ₁ = λ₂)과 등방선(ψ = 0)이 만나는 곳이 1:1 정합입니다. 지도를 누르거나 점을 끌면(아이폰·아이패드는 손가락으로) 그 각도로 바뀝니다. 육방 격자는 60° 돌리면 같으므로 −30°~30°와 0°~60° 구간은 같은 정보를 다른 위치에서 보여 줍니다.</p>
         <div class="ctl">
-          <label>범위 <select id="aR"><option value="30" selected>±30°</option><option value="15">±15°</option><option value="5">±5°</option></select></label>
+          <label>구간 <select id="aC"><option value="0" selected>−30° ~ 30°</option><option value="30">0° ~ 60°</option></select></label>
+          <label>보기 <select id="aR"><option value="30" selected>전체 (60° 폭)</option><option value="15">가운데 30° 폭</option><option value="5">가운데 10° 폭</option></select></label>
           <label><input type="checkbox" id="aLn" checked style="width:auto;height:auto">등장선·등방선</label>
           <label><input type="checkbox" id="aSt" checked style="width:auto;height:auto">1:1 정합</label>
         </div>
         <div class="amap">
           <div class="acur" id="acur" aria-live="polite"></div>
-          <div class="acv"><canvas id="amap" aria-label="각도 지도. 누르면 그 각도로 바뀝니다."></canvas><div class="atip" id="atip" hidden></div></div>
+          <p class="lead" id="a30" hidden style="margin:-4px 0 10px;font-size:12px;color:var(--mute)">0°~60° 구간에서는 30° 줄에서 가장 짧은 모아레 벡터가 다른 것으로 바뀌므로, 이 모델의 1차 모아레 방향과 주기가 그 줄에서 꺾이고 등방선이 끊겨 보입니다.</p>
+          <div class="acv"><canvas id="amap" aria-label="각도 지도. 누르거나 끌면 그 각도로 바뀝니다."></canvas><div class="atip" id="atip" hidden></div></div>
           <div class="acb"><span>L<sub>sup</sub> (nm)</span><div class="bar"></div><div class="tk"><span>1</span><span>10</span><span>100</span><span>≥ 1000</span></div></div>
           <div class="aleg">
             <span><svg viewBox="0 0 30 10"><path d="M1 5H29" stroke="currentColor" stroke-width="1.6" stroke-dasharray="6 4"/></svg>등장선 λ₁ = λ₂</span>
@@ -713,11 +716,11 @@ function lsupColor(Lnm){   // 1 nm 연노랑 → 10 주황·빨강 → 100 보�
   return MAGMA[i].map((c,k)=>c+(MAGMA[i+1][k]-c)*f);
 }
 const AM={key:'',N:0,img:null,L12:null,L23:null,P12:null,P23:null,R:30,lines:[],stars:[]};
-function amapKey(){const G=S.layers.map(geom);return G.map(g=>g.a.toFixed(5)).join('|')+'|'+$('aR').value;}
+function amapKey(){const G=S.layers.map(geom);return G.map(g=>g.a.toFixed(5)).join('|')+'|'+$('aR').value+'|'+$('aC').value;}
 function amapCompute(){
-  const R=+$('aR').value, N=360, G=S.layers.map(geom), base=S.layers;
+  const R=+$('aR').value, C=+$('aC').value, N=360, G=S.layers.map(geom), base=S.layers;
   const at=(i,th)=>geom({...base[i],theta:th}), mid=geom({...base[1],theta:0});   // 가운데 층 기준 상대 각도
-  const ang=k=>-R+2*R*k/(N-1);
+  const ang=k=>C-R+2*R*(k+0.5)/N;   // 칸 가운데 값(구간 끝 0°·60°에 딱 걸리지 않게)
   const Q12=[],Q23=[],L12=new Float64Array(N),L23=new Float64Array(N),P12=new Float64Array(N),P23=new Float64Array(N);
   for(let k=0;k<N;k++){
     const a=pairMoire(at(0,ang(k)),mid), b=pairMoire(mid,at(2,ang(k)));
@@ -735,8 +738,11 @@ function amapCompute(){
       fL[o]=(isFinite(L12[i])&&isFinite(L23[j]))?L12[i]-L23[j]:NaN;
       const dp=(P12[i]-P23[j])*D2R; fP[o]=Math.cos(6*dp)>0?Math.sin(6*dp):NaN;   // 방향은 60°마다 같음
     }}
-  const stars=[]; for(const r of matchSolve(G[0].a,G[1].a,G[2].a,1,R)){ if(r.nn===1&&r.nm===1){stars.push([r.t1,r.t3]);stars.push([-r.t1,-r.t3]);} }
-  Object.assign(AM,{key:amapKey(),N,R,img,Ls,L12,L23,P12,P23,stars,lines:[{f:fL,dash:[6,4],w:1.5},{f:fP,dash:[0.1,4.2],w:2}].map(o=>({...o,paths:contour(o.f,N)}))});
+  // 1:1 정합: 모든 각도에서 찾은 뒤 지금 구간으로 접고(60° 대칭) 겹치는 것은 하나만
+  const stars=[], seenS=new Set(); for(const r of matchSolve(G[0].a,G[1].a,G[2].a,1,180)){ if(r.nn!==1||r.nm!==1)continue;
+    for(const sg of [1,-1]){ const a=wrapC(sg*r.t1,C), b=wrapC(sg*r.t3,C), k=a.toFixed(3)+'|'+b.toFixed(3);
+      if(Math.abs(a-C)>R+1e-9||Math.abs(b-C)>R+1e-9||seenS.has(k))continue; seenS.add(k); stars.push([a,b]); } }
+  Object.assign(AM,{key:amapKey(),N,R,C,img,Ls,L12,L23,P12,P23,stars,lines:[{f:fL,dash:[6,4],w:1.5},{f:fP,dash:[0.1,4.2],w:2}].map(o=>({...o,paths:contour(o.f,N)}))});
 }
 // 0 등고선(marching squares) → 이어진 선들. 점선 무늬가 끊기지 않도록 조각을 이어 붙인다.
 function contour(f,N){
@@ -758,18 +764,19 @@ function contour(f,N){
 }
 // 왼쪽 층 설정의 현재 각도 → 가운데 층 기준 상대 각도. 육방 격자는 60°마다 같으므로 −30°~30°로 접는다.
 const wrap60=x=>{let y=((x+30)%60+60)%60-30; return Math.abs(y+30)<1e-9?30:y;};
+const wrapC=(x,c)=>c+wrap60(x-c);   // c−30° ~ c+30° 구간으로 접기
 function amapCur(){
-  const r1=S.layers[0].theta-S.layers[1].theta, r3=S.layers[2].theta-S.layers[1].theta, w1=wrap60(r1), w3=wrap60(r3);
+  const C=+$('aC').value, r1=S.layers[0].theta-S.layers[1].theta, r3=S.layers[2].theta-S.layers[1].theta, w1=wrapC(r1,C), w3=wrapC(r3,C);
   const mid=geom({...S.layers[1],theta:0}), a=pairMoire(geom({...S.layers[0],theta:w1}),mid), b=pairMoire(mid,geom({...S.layers[2],theta:w3}));
   let Ls=Infinity; if(!a.inf&&!b.inf){let d=Infinity; for(let k=0;k<6;k++){const c=Math.cos(k*Math.PI/3),sn=Math.sin(k*Math.PI/3),q=b.g1;
     d=Math.min(d,Math.hypot(a.g1[0]-(c*q[0]-sn*q[1]),a.g1[1]-(sn*q[0]+c*q[1])));} Ls=d<1e-12?Infinity:2/(SQ3*d)/10;}
   return {r1,r3,w1,w3,L12:a.inf?Infinity:a.L/10,L23:b.inf?Infinity:b.L/10,Ls,folded:Math.abs(w1-r1)>1e-9||Math.abs(w3-r3)>1e-9};
 }
 const fmtNm=v=>isFinite(v)?(v>=1000?'≥ 1000':v.toFixed(v>=100?0:v>=10?1:2))+' nm':'∞';
-function amapReadout(c,R){
-  const out=Math.abs(c.w1)>R||Math.abs(c.w3)>R, nt=[];
+function amapReadout(c,R,C){
+  const out=Math.abs(c.w1-C)>R||Math.abs(c.w3-C)>R, nt=[];
   if(c.folded)nt.push(`입력한 각도(θ₁ ${sgn(c.r1,2)}°, θ₃ ${sgn(c.r3,2)}°)는 육방 격자의 60° 대칭으로 같은 배열인 위치에 표시했습니다.`);
-  if(out)nt.push(`지금 범위(±${R}°) 밖이라 지도 가장자리에 화살표로 표시했습니다. 범위를 넓히면 점이 보입니다.`);
+  if(out)nt.push(`지금 보는 범위(${C-R}°~${C+R}°) 밖이라 지도 가장자리에 화살표로 표시했습니다. ‘보기’를 전체로 바꾸면 점이 보입니다.`);
   $('acur').innerHTML=`<span class="dot"></span><span>현재 설정 (${PM[S.layers[0].preset].short}/${PM[S.layers[1].preset].short}/${PM[S.layers[2].preset].short})</span>`+
     `<span>θ₁ <b>${sgn(c.w1,2)}°</b> · θ₃ <b>${sgn(c.w3,2)}°</b></span><span>λ₁ ${fmtNm(c.L12)} · λ₂ ${fmtNm(c.L23)}</span><span>L<sub>sup</sub> <b>${fmtNm(c.Ls)}</b></span>`+
     (nt.length?`<span class="nt">${nt.join(' ')}</span>`:'');
@@ -790,19 +797,19 @@ function amapDraw(){
   if(S.tab!=='a'||!am.clientWidth)return;
   if(AM.key!==amapKey())amapCompute();
   const d=DPR(); fit(am); const ctx=am.getContext('2d'), W=am.width, H=am.height, m={l:AMM.l*d,r:AMM.r*d,t:AMM.t*d,b:AMM.b*d};
-  const pw=W-m.l-m.r, ph=H-m.t-m.b, N=AM.N, R=AM.R, cs=getComputedStyle(document.documentElement);
+  const pw=W-m.l-m.r, ph=H-m.t-m.b, N=AM.N, R=AM.R, C=AM.C, cs=getComputedStyle(document.documentElement);
   ctx.clearRect(0,0,W,H);
   const off=document.createElement('canvas'); off.width=N; off.height=N; off.getContext('2d').putImageData(AM.img,0,0);
   ctx.imageSmoothingEnabled=true; ctx.drawImage(off,m.l,m.t,pw,ph);
-  const X=i=>m.l+i/(N-1)*pw, Y=j=>m.t+ph-j/(N-1)*ph, XA=a=>m.l+(a+R)/(2*R)*pw, YA=a=>m.t+ph-(a+R)/(2*R)*ph;
+  const X=i=>m.l+(i+0.5)/N*pw, Y=j=>m.t+ph-(j+0.5)/N*ph, XA=a=>m.l+(a-C+R)/(2*R)*pw, YA=a=>m.t+ph-(a-C+R)/(2*R)*ph;
   if($('aLn').checked){ ctx.save(); ctx.beginPath(); ctx.rect(m.l,m.t,pw,ph); ctx.clip(); ctx.strokeStyle='#2b1d14'; ctx.lineCap='round';
     for(const L of AM.lines){ ctx.lineWidth=L.w*d; ctx.setLineDash(L.dash.map(x=>x*d));
       for(const line of L.paths){ if(line.length<2)continue; ctx.beginPath(); line.forEach(([i,j],k)=>k?ctx.lineTo(X(i),Y(j)):ctx.moveTo(X(i),Y(j))); ctx.stroke(); } }
     ctx.restore(); }
   ctx.setLineDash([]);
-  if($('aSt').checked)for(const [a,b] of AM.stars){ if(Math.abs(a)>R||Math.abs(b)>R)continue; star(ctx,XA(a),YA(b),8.5*d); }
-  const cur=amapCur(); amapReadout(cur,R);
-  { const cx=Math.max(-R,Math.min(R,cur.w1)), cy=Math.max(-R,Math.min(R,cur.w3)), x=XA(cx), y=YA(cy), inside=cx===cur.w1&&cy===cur.w3;
+  if($('aSt').checked)for(const [a,b] of AM.stars){ star(ctx,XA(a),YA(b),8.5*d); }
+  const cur=amapCur(); amapReadout(cur,R,C); $('a30').hidden=!(C===30&&R===30);
+  { const cx=Math.max(C-R,Math.min(C+R,cur.w1)), cy=Math.max(C-R,Math.min(C+R,cur.w3)), x=XA(cx), y=YA(cy), inside=cx===cur.w1&&cy===cur.w3;
     const xa=xhAlpha(cur);
     if(xa>0){ ctx.save(); ctx.globalAlpha=xa; ctx.beginPath(); ctx.rect(m.l,m.t,pw,ph); ctx.clip(); ctx.setLineDash([3*d,3*d]);
     for(const [w,c] of [[3.2,'rgba(255,255,255,.85)'],[1.4,'#e11d48']]){ ctx.lineWidth=w*d; ctx.strokeStyle=c; ctx.beginPath();
@@ -821,25 +828,39 @@ function amapDraw(){
   ctx.strokeStyle=cs.getPropertyValue('--line2'); ctx.lineWidth=1*d; ctx.strokeRect(m.l,m.t,pw,ph);
   ctx.fillStyle=cs.getPropertyValue('--ink2'); ctx.font=`${11.5*d}px "Pretendard Variable",Pretendard,system-ui,sans-serif`;
   const step=R>=30?15:R>=15?5:1;
-  for(let v=-R;v<=R+1e-9;v+=step){ ctx.textAlign='center'; ctx.textBaseline='top'; ctx.fillText(String(v),XA(v),m.t+ph+5*d);
+  for(let v=C-R;v<=C+R+1e-9;v+=step){ ctx.textAlign='center'; ctx.textBaseline='top'; ctx.fillText(String(v),XA(v),m.t+ph+5*d);
     ctx.textAlign='right'; ctx.textBaseline='middle'; ctx.fillText(String(v),m.l-6*d,YA(v)); }
   ctx.textAlign='center'; ctx.textBaseline='bottom'; ctx.fillText('θ₁ − θ₂ (1층, 가운데 층 기준, °)',m.l+pw/2,H-2*d);
   ctx.save(); ctx.translate(12*d,m.t+ph/2); ctx.rotate(-Math.PI/2); ctx.textBaseline='middle'; ctx.fillText('θ₃ − θ₂ (3층, 가운데 층 기준, °)',0,0); ctx.restore();
 }
 function star(ctx,x,y,r){ ctx.beginPath(); for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5, rr=k%2?r*0.45:r; ctx.lineTo(x+rr*Math.cos(a),y+rr*Math.sin(a));}
   ctx.closePath(); ctx.fillStyle='#60a5fa'; ctx.fill(); ctx.lineWidth=1.1*DPR(); ctx.strokeStyle='#1e3a8a'; ctx.stroke(); }
-function amapAt(e){ const r=am.getBoundingClientRect(), pw=r.width-AMM.l-AMM.r, ph=r.height-AMM.t-AMM.b, x=e.clientX-r.left-AMM.l, y=e.clientY-r.top-AMM.t;
-  if(x<0||y<0||x>pw||y>ph||!AM.N)return null; const R=AM.R, N=AM.N;
-  const t1=-R+2*R*x/pw, t3=R-2*R*y/ph, i=Math.round((t1+R)/(2*R)*(N-1)), j=Math.round((t3+R)/(2*R)*(N-1));
-  return {t1,t3,i,j,cx:e.clientX-r.left,cy:e.clientY-r.top,W:r.width}; }
-am.addEventListener('pointermove',e=>{ const h=amapAt(e); if(!h){atip.hidden=true;return;}
-  const L=AM.Ls[h.j*AM.N+h.i], f=v=>isFinite(v)?(v>=1000?'≥ 1000':v.toFixed(v>=100?0:v>=10?1:2))+' nm':'∞';
-  atip.innerHTML=`θ₁ <b>${sgn(h.t1,2)}°</b> · θ₃ <b>${sgn(h.t3,2)}°</b> <span style="opacity:.7">(가운데 층 기준)</span><br>λ₁ (1–2) ${f(AM.L12[h.i])} · λ₂ (2–3) ${f(AM.L23[h.j])}<br>L<sub>sup</sub> <b>${f(L)}</b><br><span style="opacity:.7">누르면 이 각도로 바뀝니다</span>`;
-  atip.hidden=false; const w=atip.offsetWidth; atip.style.left=Math.min(h.W-w-6,h.cx+14)+'px'; atip.style.top=(h.cy+14)+'px'; });
-am.addEventListener('pointerleave',()=>{atip.hidden=true;});
-am.addEventListener('click',e=>{ const h=amapAt(e); if(!h)return;
-  const t2=S.layers[1].theta; S.layers[0].theta=+(t2+h.t1).toFixed(2); S.layers[2].theta=+(t2+h.t3).toFixed(2); edited(); syncInputs(); computeMoire(); fitReal(); update(); });
-['aR','aLn','aSt'].forEach(id=>$(id).addEventListener('input',()=>amapDraw()));
+function amapAt(e,clamp){ const r=am.getBoundingClientRect(), pw=r.width-AMM.l-AMM.r, ph=r.height-AMM.t-AMM.b; let x=e.clientX-r.left-AMM.l, y=e.clientY-r.top-AMM.t;
+  if(!AM.N)return null; if(clamp){x=Math.max(0,Math.min(pw,x));y=Math.max(0,Math.min(ph,y));} else if(x<0||y<0||x>pw||y>ph)return null;
+  const R=AM.R, C=AM.C, N=AM.N, t1=C-R+2*R*x/pw, t3=C+R-2*R*y/ph, i=Math.min(N-1,Math.floor((t1-C+R)/(2*R)*N)), j=Math.min(N-1,Math.floor((t3-C+R)/(2*R)*N));
+  return {t1,t3,i,j,cx:x+AMM.l,cy:y+AMM.t,W:r.width}; }
+function amapTip(h,touch){
+  const L=AM.Ls[h.j*AM.N+h.i];
+  atip.innerHTML=`θ₁ <b>${sgn(h.t1,2)}°</b> · θ₃ <b>${sgn(h.t3,2)}°</b> <span style="opacity:.7">(가운데 층 기준)</span><br>λ₁ (1–2) ${fmtNm(AM.L12[h.i])} · λ₂ (2–3) ${fmtNm(AM.L23[h.j])}<br>L<sub>sup</sub> <b>${fmtNm(L)}</b>`+
+    (DRAG.id===null?'<br><span style="opacity:.7">누르거나 끌면 이 각도로 바뀝니다</span>':'');
+  atip.hidden=false; const w=atip.offsetWidth, hh=atip.offsetHeight;
+  atip.style.left=Math.max(4,Math.min(h.W-w-6,touch?h.cx-w/2:h.cx+14))+'px';
+  atip.style.top=(touch?Math.max(4,h.cy-hh-44):h.cy+14)+'px';    // 손가락에 가리지 않게 위로
+}
+// 지도 누르기·끌기(마우스·손가락 공통). 끄는 동안은 가볍게 갱신하고, 놓을 때 실공간 확대를 맞춘다.
+const DRAG={id:null,h:null,raf:0};
+function amapSet(h){ const t2=S.layers[1].theta; S.layers[0].theta=+(t2+h.t1).toFixed(2); S.layers[2].theta=+(t2+h.t3).toFixed(2); edited(); syncInputs(); update(); }
+am.addEventListener('pointerdown',e=>{ const h=amapAt(e,false); if(!h||e.button>0)return; e.preventDefault();
+  DRAG.id=e.pointerId; am.setPointerCapture(e.pointerId); am.classList.add('drag'); amapSet(h); amapTip(h,e.pointerType!=='mouse'); });
+am.addEventListener('pointermove',e=>{
+  if(DRAG.id===e.pointerId){ DRAG.h=amapAt(e,true); DRAG.touch=e.pointerType!=='mouse';
+    if(!DRAG.raf)DRAG.raf=requestAnimationFrame(()=>{DRAG.raf=0; if(DRAG.h){amapSet(DRAG.h); amapTip(DRAG.h,DRAG.touch);}}); return; }
+  if(e.pointerType!=='mouse')return; const h=amapAt(e,false); if(!h){atip.hidden=true;return;} amapTip(h,false); });
+function amapEnd(e){ if(DRAG.id!==e.pointerId)return; DRAG.id=null; DRAG.h=null; am.classList.remove('drag');
+  if(e.pointerType!=='mouse')atip.hidden=true; computeMoire(); fitReal(); update(); }
+am.addEventListener('pointerup',amapEnd); am.addEventListener('pointercancel',amapEnd);
+am.addEventListener('pointerleave',()=>{ if(DRAG.id===null)atip.hidden=true; });
+['aR','aC','aLn','aSt'].forEach(id=>$(id).addEventListener('input',()=>amapDraw()));
 new ResizeObserver(()=>amapDraw()).observe(am);
 
 /* ---------- 실공간 그리기 ---------- */
