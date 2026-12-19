@@ -776,6 +776,15 @@ function amapReadout(c,R){
 }
 function curMark(ctx,x,y,d){ ctx.beginPath(); ctx.arc(x,y,7.5*d,0,2*Math.PI); ctx.fillStyle='#fff'; ctx.fill(); ctx.lineWidth=3*d; ctx.strokeStyle='#e11d48'; ctx.stroke();
   ctx.beginPath(); ctx.arc(x,y,2.2*d,0,2*Math.PI); ctx.fillStyle='#e11d48'; ctx.fill(); }
+// 십자선은 현재 각도가 움직일 때만 잠깐 보였다가(1.2초) 사라진다.
+const XH={last:null,until:0,raf:0}, XH_SHOW=1200, XH_FADE=400;
+function xhAlpha(c){
+  const k=c.w1.toFixed(4)+','+c.w3.toFixed(4), now=performance.now();
+  if(XH.last!==null&&XH.last!==k)XH.until=now+XH_SHOW+XH_FADE;
+  XH.last=k; const left=XH.until-now; if(left<=0)return 0;
+  if(!XH.raf)XH.raf=requestAnimationFrame(()=>{XH.raf=0;amapDraw();});   // 사라질 때까지 다시 그림
+  return Math.min(1,left/XH_FADE);
+}
 const am=$('amap'), atip=$('atip'), AMM={l:46,r:14,t:14,b:40};
 function amapDraw(){
   if(S.tab!=='a'||!am.clientWidth)return;
@@ -794,10 +803,11 @@ function amapDraw(){
   if($('aSt').checked)for(const [a,b] of AM.stars){ if(Math.abs(a)>R||Math.abs(b)>R)continue; star(ctx,XA(a),YA(b),8.5*d); }
   const cur=amapCur(); amapReadout(cur,R);
   { const cx=Math.max(-R,Math.min(R,cur.w1)), cy=Math.max(-R,Math.min(R,cur.w3)), x=XA(cx), y=YA(cy), inside=cx===cur.w1&&cy===cur.w3;
-    ctx.save(); ctx.beginPath(); ctx.rect(m.l,m.t,pw,ph); ctx.clip(); ctx.setLineDash([3*d,3*d]);
+    const xa=xhAlpha(cur);
+    if(xa>0){ ctx.save(); ctx.globalAlpha=xa; ctx.beginPath(); ctx.rect(m.l,m.t,pw,ph); ctx.clip(); ctx.setLineDash([3*d,3*d]);
     for(const [w,c] of [[3.2,'rgba(255,255,255,.85)'],[1.4,'#e11d48']]){ ctx.lineWidth=w*d; ctx.strokeStyle=c; ctx.beginPath();
       ctx.moveTo(x,m.t); ctx.lineTo(x,m.t+ph); ctx.moveTo(m.l,y); ctx.lineTo(m.l+pw,y); ctx.stroke(); }
-    ctx.restore(); ctx.setLineDash([]);
+    ctx.restore(); } ctx.setLineDash([]);
     if(inside) curMark(ctx,x,y,d);
     else { const ang=Math.atan2(-(cur.w3-cy),cur.w1-cx), r=11*d, ins=14*d;     // 범위 밖: 그 방향을 가리키는 삼각형(그림 안쪽에)
       const x0=Math.max(m.l+ins,Math.min(m.l+pw-ins,x)), y0=Math.max(m.t+ins,Math.min(m.t+ph-ins,y)); ctx.beginPath();
